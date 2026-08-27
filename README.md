@@ -103,8 +103,9 @@ so this build ships with:
 - **No testimonials.** The reviews carousel shows its designed empty state —
   *"A real comment goes here" / "इथे खरी कमेंट येईल"* — which is exactly where
   real Instagram comments get pasted.
-- **Placeholder links and UPI ID.** `instagram.com/`, `youtube.com/`,
-  `yourname@okaxis`.
+- **Placeholder YouTube link and UPI ID.** `youtube.com/` and
+  `yourname@okaxis`. Instagram is real
+  (`instagram.com/rutujapatil_.1`).
 
 These are the open items to close before launch, along with the form
 endpoint.
@@ -139,11 +140,25 @@ under `design/` so the build can be checked against the design later:
   bilingual contract, voice and hard rules are what this build follows.
 
 Every colour, size, easing and validation rule in `styles.css` / `app.js`
-matches the v3 artboard. Two things were changed deliberately:
+matches the v3 artboard. These things were changed deliberately:
 
 1. The `·` between the two languages is dropped when they wrap onto separate
    lines, instead of dangling at the end of the first line.
 2. The 10 MB screenshot cap the upload copy promises is actually enforced.
+3. **The promise section was reworked into trust badges** — each card now
+   leads with a sealed guarantee (100% confidential / no judgement / honest
+   guidance) under a *माझं वचन · My promise* eyebrow. The cards no longer
+   stick to the viewport as a collapsing deck: with badges added, the 16px
+   stacking offsets buried two of the three, so they stack plainly and all
+   three guarantees stay readable.
+4. **The video leads its card at full width** instead of sharing a row with
+   the copy. A 240px thumbnail was too small to read as a video, and widening
+   it inside the row squeezed the CTA until it wrapped. It is now 580×326 on
+   desktop and full-column on mobile.
+5. The About row is top-aligned; bottom alignment left a dead gap above the
+   portrait because the text column runs taller.
+6. The booking form carries `onsubmit="return false"` as a failsafe, so a
+   JS failure can never dump the visitor's answers into the URL.
 
 ## Porting to React later
 

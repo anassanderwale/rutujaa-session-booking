@@ -96,33 +96,57 @@
   <div class="statgrid" id="stat-grid"></div>
 </section>
 
-<!-- ============================ the three promises ============================ -->
+<!-- ======================== the three promises / badges ======================== -->
 <section class="section">
+  <p class="eyebrow eyebrow--green">
+    <span class="mr body-mr">माझं वचन</span>
+    <span class="sep">·</span>
+    <span class="en">My promise</span>
+  </p>
   <div class="promises">
+
     <div class="promise promise--1">
       <div class="slot slot--doodle" data-slot="doodle-1" data-placeholder="Doodle"></div>
-      <div>
-        <span class="promise__n" aria-hidden="true">01</span>
+      <div class="promise__body">
+        <span class="promise__badge">
+          <svg class="promise__seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12 2.5 2.5 4.7-4.9"/></svg>
+          <span class="mr">१००% गोपनीय</span>
+          <span class="sep">·</span>
+          <span class="en">100% confidential</span>
+        </span>
         <span class="mr display-mr promise__mr">पूर्ण गोपनीयता राखली जाईल.</span>
         <span class="en promise__en">Whatever you say stays between us.</span>
       </div>
     </div>
+
     <div class="promise promise--2">
       <div class="slot slot--doodle" data-slot="doodle-2" data-placeholder="Doodle"></div>
-      <div>
-        <span class="promise__n" aria-hidden="true">02</span>
+      <div class="promise__body">
+        <span class="promise__badge">
+          <svg class="promise__seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12 2.5 2.5 4.7-4.9"/></svg>
+          <span class="mr">जजमेंट फ्री</span>
+          <span class="sep">·</span>
+          <span class="en">No judgement</span>
+        </span>
         <span class="mr display-mr promise__mr">कोणताही न्याय केला जाणार नाही.</span>
         <span class="en promise__en">No lectures, no judgement.</span>
       </div>
     </div>
+
     <div class="promise promise--3">
       <div class="slot slot--doodle" data-slot="doodle-3" data-placeholder="Doodle"></div>
-      <div>
-        <span class="promise__n" aria-hidden="true">03</span>
+      <div class="promise__body">
+        <span class="promise__badge">
+          <svg class="promise__seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12 2.5 2.5 4.7-4.9"/></svg>
+          <span class="mr">प्रामाणिक</span>
+          <span class="sep">·</span>
+          <span class="en">Honest guidance</span>
+        </span>
         <span class="mr display-mr promise__mr">प्रामाणिक मार्गदर्शन दिलं जाईल.</span>
         <span class="en promise__en">Honest guidance, even when it's hard to hear.</span>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -322,7 +346,10 @@
     <div class="wizard reveal-zoom" id="wizard" data-step="1">
 
       <!-- ---- the form ---- -->
-      <form class="wizard__form" id="wizard-form" novalidate>
+      <!-- onsubmit="return false" is a failsafe: if app.js ever fails to load,
+           the form would otherwise do a native GET and dump every field the
+           visitor typed into the URL. -->
+      <form class="wizard__form" id="wizard-form" novalidate onsubmit="return false">
         <div class="wizard__head">
           <span class="wizard__count" id="wz-count">1 / 5</span>
           <span class="wizard__title">

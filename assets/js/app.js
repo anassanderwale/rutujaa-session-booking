@@ -15,7 +15,7 @@
     hostName: 'Rutuja',
 
     /* Links */
-    instagramUrl:   'https://instagram.com/',
+    instagramUrl:   'https://www.instagram.com/rutujapatil_.1',
     youtubeUrl:     'https://youtube.com/',
     whatsappNumber: '',                       // digits only, e.g. '919876543210'
     email:          'hello@example.com',

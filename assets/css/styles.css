@@ -317,33 +317,54 @@ input::placeholder{color:var(--muted-pale)}
 .stat__en{display:block;font-size:13.5px;color:var(--muted-soft)}
 
 /* =============================== promises ================================ */
+/* These were a sticky deck in the original artboard. Once the badges went in,
+   the 16px stacking offsets buried two of the three — so they stack plainly
+   now and every guarantee stays readable. */
 .promises{
-  display:flex;flex-direction:column;gap:14px;
-  padding-bottom:clamp(40px,10vw,90px);
+  display:flex;flex-direction:column;gap:12px;
+  margin-top:16px;
 }
 .promise{
-  position:sticky;
   background:var(--card);border-radius:26px;padding:clamp(22px,5vw,30px);
   display:flex;gap:clamp(16px,4vw,22px);align-items:center;
   box-shadow:0 10px 30px rgba(20,32,28,.05);
+  animation:pop .7s var(--ease) both;
 }
-.promise--1{top:76px}
-.promise--2{top:92px}
-.promise--3{top:108px}
-.promise__n{
-  display:block;font-family:var(--f-display);font-size:13px;font-weight:600;
-  letter-spacing:.06em;color:var(--mint-bright);margin-bottom:6px;
+.promise--2{animation-delay:.08s}
+.promise--3{animation-delay:.16s}
+
+.promise__body{flex:1 1 auto;min-width:0}
+
+/* The guarantee, stated as a seal. Uniform treatment across all three —
+   they read as one set of promises, not three unrelated claims. */
+.promise__badge{
+  display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;
+  background:var(--mint);color:var(--green);
+  border-radius:999px;padding:6px 13px 6px 10px;margin-bottom:11px;
+  font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  line-height:1.3;
 }
+.promise__badge .mr{
+  font-family:var(--f-dev);letter-spacing:0;text-transform:none;font-size:12.5px;
+}
+.promise__seal{width:15px;height:15px;flex:0 0 auto}
+
 .promise__mr{
   display:block;font-weight:500;font-size:clamp(19px,4.6vw,22px);
   line-height:1.38;color:var(--ink);
 }
 .promise__en{display:block;font-size:15px;line-height:1.5;color:var(--muted);margin-top:.35em}
 
+/* The medallions carry the pastel rhythm instead of the badges. */
+.promise--2 .slot--doodleph{background:var(--sand)}
+.promise--3 .slot--doodleph{background:#CFE9DC}
+
 /* ================================= about ================================= */
+/* Top-aligned: the text column runs taller than the portrait, so bottom
+   alignment left a dead gap above the photo. */
 .about__row{
   margin-top:22px;display:flex;flex-wrap:wrap;
-  gap:clamp(20px,5vw,32px);align-items:flex-end;
+  gap:clamp(20px,5vw,32px);align-items:flex-start;
 }
 .about__text{flex:1 1 250px;min-width:230px}
 .about__name{
@@ -361,12 +382,15 @@ input::placeholder{color:var(--muted-pale)}
 .about__links{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
 
 /* ================================ channel ================================ */
+/* The video leads this card at full width rather than sharing a row with the
+   copy — a 240px thumbnail alongside text was too small to read as a video,
+   and widening it inside a row squeezed the button until it wrapped. */
 .channel{
   background:var(--ink);border-radius:32px;padding:clamp(22px,5vw,32px);
-  display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,26px);align-items:center;
+  display:flex;flex-direction:column;gap:clamp(18px,4vw,24px);
   animation:zoomIn .75s var(--ease) .05s both;
 }
-.channel__text{flex:1 1 230px;min-width:210px}
+.channel__text{width:100%}
 .channel__mr{
   display:block;margin-top:10px;font-weight:500;
   font-size:clamp(19px,4.8vw,24px);line-height:1.4;color:#fff;
@@ -657,10 +681,9 @@ input::placeholder{color:var(--muted-pale)}
   width:clamp(180px,46vw,250px);height:clamp(220px,56vw,300px);
   flex:0 0 auto;border-radius:28px;
 }
-.slot--thumb{
-  width:clamp(180px,44vw,240px);height:clamp(112px,26vw,150px);
-  flex:0 0 auto;border-radius:18px;
-}
+/* Sized like a real video: fills the column on mobile, and grows with the
+   card on desktop instead of sitting at a fixed 240px. */
+.slot--thumb{width:100%;aspect-ratio:16/9;border-radius:18px}
 .slot--topicdoodle{
   width:clamp(96px,24vw,130px);height:clamp(96px,24vw,130px);
   flex:0 0 auto;border-radius:20px;
