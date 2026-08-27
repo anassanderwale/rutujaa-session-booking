@@ -27,12 +27,20 @@
     /* Default language: 'both' | 'mr' | 'en'.  ?lang= in the URL overrides it. */
     defaultLang: 'both',
 
-    /* ------------------------------------------------------------------
-       Stats — the section hides itself entirely while these are empty.
-       The design brief is explicit: no numbers until they are real.
-       ------------------------------------------------------------------ */
-    statSessions: '',    // e.g. '120+'
-    statCities:   '',    // e.g. '14'
+    /* ==================================================================
+       !!  PLACEHOLDER NUMBERS — REPLACE BEFORE THIS GOES LIVE  !!
+       The values below are made up so the strip can be seen working.
+       Publishing invented numbers is the one thing the design brief
+       rules out ("no '500+ sessions' until they are real"), so swap in
+       Rutuja's actual figures or delete the rows you cannot back up.
+       A row with an empty `value` is skipped; empty the whole list and
+       the section hides itself. Add as many rows as you like.
+       ================================================================== */
+    stats: [
+      { value: '120+', mr: 'जणांशी बोलले',      en: 'people talked to' },
+      { value: '14',   mr: 'शहरांतून लोक',       en: 'cities reached' },
+      { value: '16',   mr: 'मिनिटं, फक्त तुमची', en: 'minutes, only yours' }
+    ],
 
     /* ------------------------------------------------------------------
        Reviews — one per line, "what they said — who said it".
@@ -243,13 +251,8 @@
 
   /* -- stats -- */
   (function renderStats() {
-    var rows = [
-      { value: clean(SITE.statSessions), mr: 'सेशन्स झाली',      en: 'sessions so far' },
-      { value: clean(SITE.statCities),   mr: 'शहरांतून लोक',      en: 'cities people wrote from' }
-    ].filter(function (s) { return !!s.value; });
-
+    var rows = (SITE.stats || []).filter(function (s) { return s && clean(s.value); });
     if (!rows.length) return;                 // section stays hidden
-    rows.push({ value: '16', mr: 'मिनिटं, फक्त तुमची', en: 'minutes, only yours' });
 
     var grid = $('#stat-grid');
     rows.forEach(function (s) {

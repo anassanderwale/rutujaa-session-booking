@@ -40,7 +40,7 @@ of [assets/js/app.js](assets/js/app.js), in `SITE`:
 | `instagramUrl`, `youtubeUrl`, `whatsappNumber`, `email`, `phone` | Every link on the page, including the footer row. |
 | `upiId` | Shown in the payment step and copied by the Copy button. |
 | `defaultLang` | `'both'` (default), `'mr'`, or `'en'`. |
-| `statSessions`, `statCities` | Numbers for the stats strip. |
+| `stats` | The stats strip. A list of `{value, mr, en}` — add as many as you like. **Currently placeholder numbers.** |
 | `reviews` | One review per line, `what they said — who said it`. |
 | `images` | A path per image slot. |
 | `formEndpoint` | Where the booking is POSTed. |
@@ -95,11 +95,12 @@ browser. To make it real, paste a [Formspree](https://formspree.io) or
 
 ## What is deliberately empty
 
-The design brief is explicit that nothing gets invented before it is real,
-so this build ships with:
-
-- **No stats.** `statSessions` / `statCities` are empty and the whole strip
-  hides itself. Fill them in and it appears.
+- **⚠ The stats are made up.** `120+ people talked to`, `14 cities reached`.
+  They were added so the strip can be seen working — **replace them with
+  Rutuja's real figures, or delete the rows, before this goes live.**
+  Publishing invented numbers is the one thing the design brief rules out
+  ("no '500+ sessions' until they are real"). Emptying the `stats` list makes
+  the whole section hide itself again.
 - **No testimonials.** The reviews carousel shows its designed empty state —
   *"A real comment goes here" / "इथे खरी कमेंट येईल"* — which is exactly where
   real Instagram comments get pasted.
@@ -165,9 +166,9 @@ matches the v3 artboard. These things were changed deliberately:
 The split is already component-shaped:
 
 - `SITE` and `TOPICS` become props or a config module.
-- Each `<section>` in `index.html` is one component — `Hero`, `Promises`,
-  `About`, `Channel`, `Topics`, `HowItWorks`, `Reviews`, `BookingWizard`,
-  `Footer`, `DockBar`.
+- Each `<section>` in `index.html` is one component — `Hero`, `Stats`,
+  `Promises`, `About`, `Channel`, `Topics`, `HowItWorks`, `Reviews`, `Faq`,
+  `BookingWizard`, `Footer`, `DockBar`.
 - The wizard's `step` / `topic` / `screenshot` locals become one `useState`
   each; `validate()` ports across unchanged.
 - The language system stays as-is — keep `data-lang` on the root and the CSS
