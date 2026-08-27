@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#14201C"/>
+  <text x="31" y="45.5" text-anchor="middle"
+        font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif"
+        font-size="35" font-weight="700" letter-spacing="-1.6" fill="#F4F4F0">16</text>
+  <circle cx="52" cy="41" r="3.6" fill="#8FD3B6"/>
+</svg>

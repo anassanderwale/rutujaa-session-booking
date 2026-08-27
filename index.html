@@ -7,19 +7,41 @@
 <meta name="description" content="A private 1-on-1 guidance session on Google Meet. 16 minutes, ₹210. Relationships, breakups, family — anything stuck in your head.">
 <meta name="theme-color" content="#F4F4F0">
 
+<!-- Link previews. Almost all traffic is an Instagram bio link and DM shares,
+     so this card is what most visitors see before they ever reach the page.
+     If the site moves to a custom domain, update og:url and canonical. -->
+<link rel="canonical" href="https://faizan101013.github.io/rutuja-portfolio/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="talk.16">
+<meta property="og:locale" content="mr_IN">
+<meta property="og:locale:alternate" content="en_IN">
+<meta property="og:url" content="https://faizan101013.github.io/rutuja-portfolio/">
 <meta property="og:title" content="talk.16 — Say the whole thing out loud">
-<meta property="og:description" content="A private 1-on-1 guidance session on Google Meet. 16 minutes, ₹210.">
+<meta property="og:description" content="A private 1-on-1 guidance session on Google Meet. 16 minutes, ₹210. No judgement.">
+<meta property="og:image" content="https://faizan101013.github.io/rutuja-portfolio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="talk.16 — मनातलं सगळं बोलून टाका. ₹210, 16 minutes on Google Meet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="talk.16 — Say the whole thing out loud">
+<meta name="twitter:description" content="A private 1-on-1 guidance session on Google Meet. 16 minutes, ₹210. No judgement.">
+<meta name="twitter:image" content="https://faizan101013.github.io/rutuja-portfolio/assets/img/og.png">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Mulish:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Only the weights the page actually renders. Baloo 400/700, Mulish 500 and
+     Mukta 500 were requested but never used — 12 font files down to 8. -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Mulish:wght@400;600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 
 <!-- ============================ language switch ============================ -->
-<div class="langbar">
+<header class="langbar">
   <div class="langbar__inner">
     <span class="wordmark">talk<span class="wordmark__dot">.</span>16</span>
     <div class="langtoggle" role="group" aria-label="Language / भाषा">
@@ -28,10 +50,12 @@
       <button type="button" class="langtoggle__btn" data-setlang="en" aria-pressed="false">EN</button>
     </div>
   </div>
-</div>
+</header>
+
+<main>
 
 <!-- ================================= hero ================================= -->
-<header class="hero">
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero__frame" id="hero-frame">
     <div class="hero__par" id="hero-par">
       <div class="slot slot--hero" data-slot="hero" data-placeholder="Full-bleed hero image — a calm texture, a window, a sky. No people."></div>
@@ -40,13 +64,15 @@
 
   <div class="hero__body">
     <div class="hero__card">
+      <!-- a kicker for the h1, not a section heading — stays a <p> so the
+           outline does not open with an h2 before the h1 -->
       <p class="eyebrow eyebrow--green">
         <span class="mr body-mr">खाजगी १-ऑन-१ · १६ मिनिटं</span>
         <span class="sep">·</span>
         <span class="en">Private 1-on-1 · 16 minutes</span>
       </p>
 
-      <h1 class="hero__h1">
+      <h1 class="hero__h1" id="hero-title">
         <span class="mr display-mr hero__h1-mr">मनातलं सगळं बोलून टाका. कोणीही न्याय करणार नाही.</span>
         <span class="en display-en hero__h1-en">Say the whole thing out loud. No one is judging you here.</span>
       </h1>
@@ -90,20 +116,24 @@
       <a href="#faq" class="chipnav__link"><span class="mr body-mr">प्रश्न</span><span class="sep sep--faint">·</span><span class="en">FAQ</span></a>
     </nav>
   </div>
-</header>
+</section>
 
 <!-- ===================== stats (config-driven, hides when empty) ===================== -->
 <section class="section" id="stats-section" hidden>
+  <h2 class="sr-only">
+    <span class="mr">आकडे</span>
+    <span class="en">By the numbers</span>
+  </h2>
   <div class="statgrid" id="stat-grid"></div>
 </section>
 
 <!-- ======================== the three promises / badges ======================== -->
 <section class="section">
-  <p class="eyebrow eyebrow--green">
+  <h2 class="eyebrow eyebrow--green">
     <span class="mr body-mr">माझं वचन</span>
     <span class="sep">·</span>
     <span class="en">My promise</span>
-  </p>
+  </h2>
   <div class="promises">
 
     <div class="promise promise--1">
@@ -154,11 +184,11 @@
 <!-- ================================= about ================================= -->
 <section id="about" class="band band--mint">
   <div class="band__inner reveal-zoom">
-    <p class="eyebrow eyebrow--green">
+    <h2 class="eyebrow eyebrow--green">
       <span class="mr body-mr">मी कोण आहे</span>
       <span class="sep">·</span>
       <span class="en">About me</span>
-    </p>
+    </h2>
 
     <div class="about__row">
       <div class="slot slot--portrait" data-slot="about-portrait" data-placeholder="Your photo"></div>
@@ -189,11 +219,11 @@
   <div class="channel reveal-zoom">
     <div class="slot slot--thumb" data-slot="channel-thumb" data-placeholder="A video thumbnail"></div>
     <div class="channel__text">
-      <p class="eyebrow eyebrow--bright">
+      <h2 class="eyebrow eyebrow--bright">
         <span class="mr body-mr">बोलण्यापूर्वी</span>
         <span class="sep">·</span>
         <span class="en">Before you talk</span>
-      </p>
+      </h2>
       <span class="mr display-mr channel__mr">आधी माझे व्हिडिओ पाहा — मी कशी बोलते ते कळेल.</span>
       <span class="en channel__en">Watch a few videos first — you'll know how I talk before you book.</span>
       <a class="btn btn--paper" data-href="youtube" href="#">
@@ -208,11 +238,11 @@
 
 <!-- ================================= topics ================================= -->
 <section class="section">
-  <p class="eyebrow eyebrow--green">
+  <h2 class="eyebrow eyebrow--green">
     <span class="mr body-mr">कशाबद्दल बोलायचं?</span>
     <span class="sep">·</span>
     <span class="en">What can we talk about?</span>
-  </p>
+  </h2>
   <div class="sec-head">
     <span class="mr display-mr sec-head__mr">जे तुम्ही कोणालाच सांगू शकत नाही, ते इथे सांगा.</span>
     <span class="en display-en sec-head__en">The thing you can't tell anyone — start there.</span>
@@ -231,11 +261,11 @@
 
 <!-- ============================== how it works ============================== -->
 <section id="how" class="section">
-  <p class="eyebrow eyebrow--green">
+  <h2 class="eyebrow eyebrow--green">
     <span class="mr body-mr">कसं चालतं</span>
     <span class="sep">·</span>
     <span class="en">How it works</span>
-  </p>
+  </h2>
   <div class="steps">
 
     <div class="step">
@@ -315,11 +345,11 @@
 
 <!-- ================================ reviews ================================ -->
 <section id="reviews" class="section">
-  <p class="eyebrow eyebrow--green">
+  <h2 class="eyebrow eyebrow--green">
     <span class="mr body-mr">बोललेल्यांचं म्हणणं</span>
     <span class="sep">·</span>
     <span class="en">Reviews</span>
-  </p>
+  </h2>
   <div class="reviews__track" id="review-track"></div>
 
   <div class="reviews__controls">
@@ -333,11 +363,11 @@
 
 <!-- ================================== FAQ ================================== -->
 <section id="faq" class="section">
-  <p class="eyebrow eyebrow--green">
+  <h2 class="eyebrow eyebrow--green">
     <span class="mr body-mr">प्रश्न</span>
     <span class="sep">·</span>
     <span class="en">Questions</span>
-  </p>
+  </h2>
   <div class="sec-head">
     <span class="mr display-mr sec-head__mr">विचारायचं होतं, पण विचारलं नाही?</span>
     <span class="en display-en sec-head__en">What people ask before they book.</span>
@@ -347,10 +377,10 @@
 
     <details class="faq__item">
       <summary class="faq__q">
-        <span class="faq__qtext">
+        <h3 class="faq__qtext">
           <span class="mr body-mr">हे खरंच गोपनीय आहे का?</span>
           <span class="en">Is this really confidential?</span>
-        </span>
+        </h3>
         <span class="faq__icon" aria-hidden="true"></span>
       </summary>
       <div class="faq__a">
@@ -361,10 +391,10 @@
 
     <details class="faq__item">
       <summary class="faq__q">
-        <span class="faq__qtext">
+        <h3 class="faq__qtext">
           <span class="mr body-mr">तुम्ही थेरपिस्ट आहात का?</span>
           <span class="en">Are you a therapist?</span>
-        </span>
+        </h3>
         <span class="faq__icon" aria-hidden="true"></span>
       </summary>
       <div class="faq__a">
@@ -375,10 +405,10 @@
 
     <details class="faq__item">
       <summary class="faq__q">
-        <span class="faq__qtext">
+        <h3 class="faq__qtext">
           <span class="mr body-mr">काय बोलावं कळत नसेल तर?</span>
           <span class="en">What if I don't know what to say?</span>
-        </span>
+        </h3>
         <span class="faq__icon" aria-hidden="true"></span>
       </summary>
       <div class="faq__a">
@@ -389,10 +419,10 @@
 
     <details class="faq__item">
       <summary class="faq__q">
-        <span class="faq__qtext">
+        <h3 class="faq__qtext">
           <span class="mr body-mr">कोणत्या भाषेत बोलायचं?</span>
           <span class="en">Which language can I talk in?</span>
-        </span>
+        </h3>
         <span class="faq__icon" aria-hidden="true"></span>
       </summary>
       <div class="faq__a">
@@ -403,10 +433,10 @@
 
     <details class="faq__item">
       <summary class="faq__q">
-        <span class="faq__qtext">
+        <h3 class="faq__qtext">
           <span class="mr body-mr">पेमेंट केल्यावर पुढे काय?</span>
           <span class="en">What happens after I pay?</span>
-        </span>
+        </h3>
         <span class="faq__icon" aria-hidden="true"></span>
       </summary>
       <div class="faq__a">
@@ -417,10 +447,10 @@
 
     <details class="faq__item">
       <summary class="faq__q">
-        <span class="faq__qtext">
+        <h3 class="faq__qtext">
           <span class="mr body-mr">१६ मिनिटं पुरतील का?</span>
           <span class="en">Is 16 minutes enough?</span>
-        </span>
+        </h3>
         <span class="faq__icon" aria-hidden="true"></span>
       </summary>
       <div class="faq__a">
@@ -435,11 +465,11 @@
 <!-- ============================ booking wizard ============================ -->
 <section id="book" class="band band--mint band--top-round">
   <div class="band__inner">
-    <p class="eyebrow eyebrow--green">
+    <h2 class="eyebrow eyebrow--green">
       <span class="mr body-mr">बुकिंग</span>
       <span class="sep">·</span>
       <span class="en">Booking</span>
-    </p>
+    </h2>
     <div class="sec-head">
       <span class="mr display-mr sec-head__mr">दोन मिनिटांत बुक होईल.</span>
       <span class="en display-en sec-head__en">Takes two minutes to book.</span>
@@ -452,7 +482,7 @@
            the form would otherwise do a native GET and dump every field the
            visitor typed into the URL. -->
       <form class="wizard__form" id="wizard-form" novalidate onsubmit="return false">
-        <div class="wizard__head">
+        <div class="wizard__head" aria-live="polite" aria-atomic="true">
           <span class="wizard__count" id="wz-count">1 / 5</span>
           <span class="wizard__title">
             <span class="mr body-mr" id="wz-title-mr">तुमची माहिती</span>
@@ -463,7 +493,7 @@
         <div class="wizard__dots" aria-hidden="true" id="wz-dots"></div>
 
         <!-- step 1 — details -->
-        <div class="wz-panel" data-panel="1">
+        <div class="wz-panel" data-panel="1" tabindex="-1">
           <div class="field">
             <label for="w-name">
               <span class="en lbl-en">Name</span>
@@ -505,7 +535,7 @@
         </div>
 
         <!-- step 2 — topic -->
-        <div class="wz-panel" data-panel="2">
+        <div class="wz-panel" data-panel="2" tabindex="-1">
           <p class="wz-lede">
             <span class="mr body-mr">कोणत्या विषयावर मार्गदर्शन हवं आहे?</span>
             <span class="en">What do you need help with?</span>
@@ -514,7 +544,7 @@
         </div>
 
         <!-- step 3 — payment -->
-        <div class="wz-panel" data-panel="3">
+        <div class="wz-panel" data-panel="3" tabindex="-1">
           <div class="payhead">
             <span class="payhead__amount">&#8377;210</span>
             <span class="payhead__unit">
@@ -544,7 +574,7 @@
         </div>
 
         <!-- step 4 — screenshot -->
-        <div class="wz-panel" data-panel="4">
+        <div class="wz-panel" data-panel="4" tabindex="-1">
           <label class="dropzone" for="w-shot" id="dropzone">
             <span id="drop-empty">
               <span class="mr body-mr">पेमेंटचा स्क्रीनशॉट निवडा (max 10 MB)</span>
@@ -555,8 +585,19 @@
           </label>
         </div>
 
-        <!-- step 5 — contact + summary -->
-        <div class="wz-panel" data-panel="5">
+        <!-- step 5 — availability + contact + summary -->
+        <div class="wz-panel" data-panel="5" tabindex="-1">
+          <fieldset class="field slots">
+            <legend class="slots__legend">
+              <span class="en lbl-en">When are you usually free?</span>
+              <span class="mr lbl-mr">तुम्ही साधारण कधी मोकळे असता?</span>
+              <span class="slots__hint">
+                <span class="mr body-mr">एकापेक्षा जास्त निवडू शकता</span>
+                <span class="en">pick as many as you like</span>
+              </span>
+            </legend>
+            <div class="slots__grid" id="slot-picker"></div>
+          </fieldset>
           <div class="field">
             <label for="w-phone">
               <span class="en lbl-en">Phone / WhatsApp</span>
@@ -595,13 +636,15 @@
       <!-- ---- success ---- -->
       <div class="wizard__done" id="wizard-done" hidden>
         <div class="wizard__tick" aria-hidden="true">&#10003;</div>
-        <span class="mr display-mr wizard__done-mr">तुमची विनंती मिळाली. पेमेंट तपासल्यावर इन्स्टाग्रामवर DM येईल.</span>
-        <span class="en wizard__done-en">Got it. We'll DM you on Instagram once the payment is verified.</span>
+        <span class="mr display-mr wizard__done-mr">तुमची विनंती मिळाली. पेमेंट तपासून २४ तासांत इन्स्टाग्रामवर DM येईल.</span>
+        <span class="en wizard__done-en">Got it. I check the payment and DM you on Instagram within 24 hours.</span>
       </div>
 
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ================================= footer ================================= -->
 <footer class="footer">

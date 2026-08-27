@@ -46,6 +46,9 @@ of [assets/js/app.js](assets/js/app.js), in `SITE`:
 | `formEndpoint` | Where the booking is POSTed. |
 | `maxScreenshotMB` | Upload cap. The copy promises 10 MB. |
 
+`SLOTS` just below the config holds the availability windows offered in step 5
+— edit those to the hours Rutuja actually works.
+
 ### Language switch
 
 `<html data-lang="mr | both | en">` drives everything through CSS — there is
@@ -79,11 +82,20 @@ colour wash for the hero and the topics band, a line doodle for the four
 doodle slots, and a labelled dashed frame for the portrait, video thumbnail
 and UPI QR. Nothing ever shows as a broken box.
 
+### Share previews
+
+`og:image` points at `assets/img/og.png`, rendered from
+[design/og-template.html](design/og-template.html). Edit the template and
+re-run `node design/make-assets.js` to regenerate it along with the favicon
+and app icons. **`og:url` and `canonical` in `index.html` are hard-coded to
+the GitHub Pages URL — update both if the site moves to a custom domain.**
+
 ### Booking form
 
-Five steps: details → topic → payment → screenshot → contact & summary.
+Five steps: details → topic → payment → screenshot → availability, contact
+& summary.
 Validation matches the design exactly (age 13–99, a real-looking email, a
-10-digit phone, a topic, a screenshot).
+10-digit phone, a topic, a screenshot) plus at least one availability window.
 
 `formEndpoint` is empty, so the form is in **demo mode**: submitting logs the
 payload to the console and shows the success state. Nothing leaves the
@@ -160,6 +172,15 @@ matches the v3 artboard. These things were changed deliberately:
    portrait because the text column runs taller.
 6. The booking form carries `onsubmit="return false"` as a failsafe, so a
    JS failure can never dump the visitor's answers into the URL.
+7. **Step 5 asks when the visitor is free.** The flow ends "your timing
+   arrives in your Instagram DM", so without this every booking needed a DM
+   round-trip just to agree a time — after the person had already paid.
+8. **Accessibility.** Added a `<main>` landmark and promoted the section
+   eyebrows to real `<h2>`s (the outline was `H1 → H3`, skipping `H2`
+   entirely). `--muted-soft` and `--muted-pale` were darkened to
+   `#5F6963` / `#636D67`; at `#7C867F` and `#9BA5A0` they were 3.77:1 and
+   2.54:1 on white, under the AA floor the brief sets. Wizard step changes
+   are announced via `aria-live` and move focus into the new panel.
 
 ## Porting to React later
 

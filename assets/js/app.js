@@ -92,12 +92,22 @@
     ['Something else', 'इतर काही']
   ];
 
+  /* Availability windows offered in step 5. Multi-select — the visitor picks
+     any that suit, which saves a DM round-trip agreeing a time after payment.
+     Edit these to whatever hours Rutuja actually works. */
+  var SLOTS = [
+    ['सकाळ ९–१२',      'Morning 9–12'],
+    ['दुपार १२–४',      'Afternoon 12–4'],
+    ['संध्याकाळ ४–८',   'Evening 4–8'],
+    ['रात्र ८–११',       'Night 8–11']
+  ];
+
   var STEP_TITLES = [
     ['तुमची माहिती',   'Your details'],
     ['विषय',           'Your topic'],
     ['पेमेंट',          'Payment'],
     ['स्क्रीनशॉट',      'Screenshot'],
-    ['कुठे कळवायचं',   'Where to reply']
+    ['वेळ आणि संपर्क',  'Time & contact']
   ];
 
   var ERRORS = {
@@ -106,6 +116,7 @@
     topic:    { mr: 'एक विषय निवडा.',                               en: 'Pick one topic.' },
     file:     { mr: 'पेमेंटचा स्क्रीनशॉट जोडा.',                      en: 'Add the payment screenshot.' },
     filesize: { mr: 'स्क्रीनशॉट १० MB पेक्षा लहान असावा.',            en: 'The screenshot must be under 10 MB.' },
+    slots:    { mr: 'तुम्ही कधी मोकळे असता ते निवडा.',                en: 'Pick when you are usually free.' },
     contact:  { mr: '१० अंकी फोन नंबर भरा.',                        en: 'Add a 10-digit phone number.' }
   };
 
@@ -276,7 +287,7 @@
       b.appendChild(el('span', 'chip__mr mr', pair[1]));
       b.addEventListener('click', function () {
         setTopic(pair[0] + ' | ' + pair[1]);
-        goStep(2);
+        goStep(2, true);
         var book = $('#book');
         if (book) book.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
       });
@@ -397,6 +408,7 @@
   var step = 1;
   var topic = '';
   var screenshot = null;
+  var slots = [];
 
   /* -- progress dots -- */
   (function buildDots() {
@@ -424,6 +436,27 @@
       b.appendChild(check);
 
       b.addEventListener('click', function () { setTopic(value); });
+      wrap.appendChild(b);
+    });
+  }());
+
+  (function renderSlots() {
+    var wrap = $('#slot-picker');
+    SLOTS.forEach(function (pair) {
+      var value = pair[1] + ' | ' + pair[0];
+      var b = el('button', 'slot-chip');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('data-value', value);
+      b.appendChild(el('span', 'mr', pair[0]));
+      b.appendChild(el('span', 'en', pair[1]));
+      b.addEventListener('click', function () {
+        var i = slots.indexOf(value);
+        if (i === -1) slots.push(value); else slots.splice(i, 1);
+        b.setAttribute('aria-pressed', String(i === -1));
+        clearError();
+        renderSummary();
+      });
       wrap.appendChild(b);
     });
   }());
@@ -456,6 +489,7 @@
       if (screenshot.size > SITE.maxScreenshotMB * 1024 * 1024) return 'filesize';
     }
     if (n === 5) {
+      if (!slots.length) return 'slots';
       if (phone.replace(/[^0-9]/g, '').length < 10) return 'contact';
     }
     return '';
@@ -470,7 +504,7 @@
   }
   function clearError() { errBox.hidden = true; }
 
-  function goStep(n) {
+  function goStep(n, moveFocus) {
     step = Math.min(5, Math.max(1, n));
     wizard.setAttribute('data-step', String(step));
     $('#wz-count').textContent = step + ' / 5';
@@ -484,15 +518,23 @@
     submitBtn.hidden = step !== 5;
     clearError();
     if (step === 5) renderSummary();
+
+    /* Move focus into the new panel so keyboard and screen-reader users land
+       on the fields that just appeared instead of staying on the Next button.
+       Skipped on the initial render, which would yank the page on load. */
+    if (moveFocus) {
+      var panel = $('.wz-panel[data-panel="' + step + '"]');
+      if (panel) panel.focus({ preventScroll: true });
+    }
   }
 
   nextBtn.addEventListener('click', function () {
     var err = validate(step);
     if (err) { showError(err); return; }
-    goStep(step + 1);
+    goStep(step + 1, true);
   });
 
-  backBtn.addEventListener('click', function () { goStep(step - 1); });
+  backBtn.addEventListener('click', function () { goStep(step - 1, true); });
 
   $$('#wizard-form input').forEach(function (i) {
     i.addEventListener('input', clearError);
@@ -525,6 +567,7 @@
       [en ? 'Email' : 'ईमेल',             $('#w-email').value || '—'],
       [en ? 'City / Age' : 'शहर / वय',   ($('#w-city').value || '—') + ' · ' + ($('#w-age').value || '—')],
       [en ? 'Topic' : 'विषय',             topic || '—'],
+      [en ? 'Free at' : 'मोकळे',           slots.length ? slots.join(', ') : '—'],
       [en ? 'Screenshot' : 'स्क्रीनशॉट',  screenshot ? screenshot.name : '—']
     ];
     wrap.innerHTML = '';
@@ -543,7 +586,7 @@
     /* Enter inside a field on an earlier step means "next", not "send". */
     if (step < 5) {
       var stepErr = validate(step);
-      if (stepErr) showError(stepErr); else goStep(step + 1);
+      if (stepErr) showError(stepErr); else goStep(step + 1, true);
       return;
     }
 
@@ -551,9 +594,9 @@
     if (err) {
       showError(err);
       // jump back to the step that needs fixing
-      if (err === 'details' || err === 'contact1') goStep(1);
-      else if (err === 'topic') goStep(2);
-      else if (err === 'file' || err === 'filesize') goStep(4);
+      if (err === 'details' || err === 'contact1') goStep(1, true);
+      else if (err === 'topic') goStep(2, true);
+      else if (err === 'file' || err === 'filesize') goStep(4, true);
       showError(err);
       return;
     }
@@ -566,6 +609,7 @@
       instagram:  $('#w-insta').value.trim(),
       email:      $('#w-email').value.trim(),
       phone:      $('#w-phone').value.trim(),
+      availability: slots.join(', '),
       screenshot: screenshot ? screenshot.name : ''
     };
 
