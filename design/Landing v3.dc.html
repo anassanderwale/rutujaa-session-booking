@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./image-slot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Mulish:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{background:#F4F4F0;color:#14201C;font-family:'Mulish','Mukta',system-ui,sans-serif;font-size:16.5px;line-height:1.62;text-wrap:pretty}
+  a{color:#1E6E5A;text-underline-offset:3px}
+  a:hover{color:#14201C}
+  :focus-visible{outline:3px solid #14201C;outline-offset:3px}
+  ::selection{background:#F3DE9E;color:#14201C}
+  input::placeholder{color:#9BA5A0}
+  @keyframes barFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes slideL{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+  @keyframes slideR{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+  @keyframes zoomIn{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    @keyframes barFill{from{transform:scaleX(1)}to{transform:scaleX(1)}}
+    @keyframes pop{from{opacity:1;transform:none}to{opacity:1;transform:none}}
+    @keyframes slideL{from{opacity:1;transform:none}to{opacity:1;transform:none}}
+    @keyframes slideR{from{opacity:1;transform:none}to{opacity:1;transform:none}}
+    @keyframes zoomIn{from{opacity:1;transform:none}to{opacity:1;transform:none}}
+  }
+</style>
+</helmet>
+
+<div style="position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(244,244,240,.85)">
+  <div style="max-width:700px;margin-inline:auto;padding:10px clamp(16px,4vw,28px);display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;letter-spacing:-.01em">talk<span style="color:#1E6E5A">.</span>16</span>
+    <div role="group" aria-label="Language / भाषा" style="display:inline-flex;background:#E6E7E1;border-radius:999px;padding:4px;gap:3px">
+      <sc-if value="{{ notMr }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ setMr }}" aria-pressed="false" style="border:0;background:transparent;cursor:pointer;font-family:'Mukta',sans-serif;font-size:14px;font-weight:600;color:#5A665F;padding:11px 15px;border-radius:999px;line-height:1;transition:background .18s ease,color .18s ease" style-hover="background:rgba(255,255,255,.7);color:#14201C">मराठी</button></sc-if>
+      <sc-if value="{{ isMr }}"><button type="button" onClick="{{ setMr }}" aria-pressed="true" style="border:0;background:#14201C;cursor:pointer;font-family:'Mukta',sans-serif;font-size:14px;font-weight:600;color:#F4F4F0;padding:11px 15px;border-radius:999px;line-height:1">मराठी</button></sc-if>
+      <sc-if value="{{ notBoth }}"><button type="button" onClick="{{ setBoth }}" aria-pressed="false" style="border:0;background:transparent;cursor:pointer;font-family:'Mukta',sans-serif;font-size:14px;font-weight:600;color:#5A665F;padding:11px 15px;border-radius:999px;line-height:1;transition:background .18s ease,color .18s ease" style-hover="background:rgba(255,255,255,.7);color:#14201C">दोन्ही</button></sc-if>
+      <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ setBoth }}" aria-pressed="true" style="border:0;background:#14201C;cursor:pointer;font-family:'Mukta',sans-serif;font-size:14px;font-weight:600;color:#F4F4F0;padding:11px 15px;border-radius:999px;line-height:1">दोन्ही</button></sc-if>
+      <sc-if value="{{ notEn }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ setEn }}" aria-pressed="false" style="border:0;background:transparent;cursor:pointer;font-size:13.5px;font-weight:700;color:#5A665F;padding:11px 15px;border-radius:999px;line-height:1;font-family:inherit;transition:background .18s ease,color .18s ease" style-hover="background:rgba(255,255,255,.7);color:#14201C">EN</button></sc-if>
+      <sc-if value="{{ isEn }}"><button type="button" onClick="{{ setEn }}" aria-pressed="true" style="border:0;background:#14201C;cursor:pointer;font-size:13.5px;font-weight:700;color:#F4F4F0;padding:11px 15px;border-radius:999px;line-height:1;font-family:inherit">EN</button></sc-if>
+    </div>
+  </div>
+</div>
+
+<header style="position:relative">
+  <div id="v3-hero-frame" style="position:relative;z-index:0;height:clamp(280px,54vh,480px);overflow:hidden">
+    <div id="v3-hero-par" style="position:absolute;inset:-14% 0;will-change:transform">
+      <image-slot id="v3-hero-bleed" shape="rect" fit="cover" style="width:100%;height:100%;display:block" placeholder="Full-bleed hero image — a calm texture, a window, a sky. No people."></image-slot>
+    </div>
+  </div>
+
+  <div style="max-width:700px;margin-inline:auto;padding-inline:clamp(16px,4vw,28px);margin-top:clamp(-96px,-16vw,-60px);position:relative;z-index:1">
+    <div style="background:#DFF0E6;border-radius:clamp(24px,6vw,34px);padding:clamp(24px,6vw,38px);animation:zoomIn .8s cubic-bezier(.2,.8,.2,1) both">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1E6E5A">
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">खाजगी १-ऑन-१ · १६ मिनिटं</span></sc-if>
+        <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.5">·</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>Private 1-on-1 · 16 minutes</span></sc-if>
+      </div>
+
+      <h1 style="margin-top:16px;font-weight:400">
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Baloo Bhai 2',sans-serif;font-weight:600;font-size:clamp(29px,7.8vw,46px);line-height:1.26;color:#14201C">मनातलं सगळं बोलून टाका. कोणीही न्याय करणार नाही.</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(26px,6.9vw,41px);line-height:1.13;letter-spacing:-.02em;color:#1E6E5A;margin-top:.35em">Say the whole thing out loud. No one is judging you here.</span></sc-if>
+      </h1>
+
+      <p style="margin-top:18px;color:#4C5A54;max-width:42ch;font-size:16px">
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif">रिलेशनशिप, ब्रेकअप, परिवार किंवा मनात अडकलेली कोणतीही गोष्ट — १६ मिनिटं फक्त तुमच्यासाठी.</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;margin-top:.35em">Relationships, breakups, family, or anything stuck in your head — 16 minutes that belong only to you.</span></sc-if>
+      </p>
+
+      <div style="margin-top:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(42px,11vw,62px);font-weight:400;line-height:.9;letter-spacing:-.03em;color:#14201C">16<span style="font-size:.36em;font-weight:600;letter-spacing:0;margin-left:.25em">min</span></span>
+        <span style="font-size:13.5px;color:#4C5A54;text-align:right">
+          <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif">एक सेशन · Google Meet</span></sc-if>
+          <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block">one session · Google Meet</span></sc-if>
+        </span>
+      </div>
+      <div aria-hidden="true" style="margin-top:12px;height:6px;border-radius:999px;background:rgba(20,32,28,.1);overflow:hidden">
+        <div style="height:100%;width:100%;border-radius:999px;background:#1E6E5A;transform-origin:left center;animation:barFill 2.4s cubic-bezier(.4,0,.2,1) .3s both"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:center">
+      <a href="#book" style="flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:17px 26px;border-radius:999px;background:#14201C;color:#F4F4F0;font-weight:700;font-size:16.5px;text-decoration:none;transition:background .18s ease,transform .16s ease" style-hover="background:#1E6E5A" style-active="transform:scale(.985)">
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">सेशन बुक करा</span></sc-if>
+        <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.6">·</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>Book a session</span></sc-if>
+        <span aria-hidden="true">→</span>
+      </a>
+      <div style="flex:0 1 auto;display:inline-flex;align-items:baseline;gap:8px;background:#F3DE9E;border-radius:999px;padding:14px 20px;min-height:58px">
+        <strong style="font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600;letter-spacing:-.02em">₹210</strong>
+        <span style="font-size:13.5px;color:#5A5233">
+          <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">प्रति सेशन</span></sc-if>
+          <sc-if value="{{ enMain }}"><span>per session</span></sc-if>
+        </span>
+      </div>
+    </div>
+
+    <nav aria-label="Sections" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+        <a href="{{ n.href }}" style="display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:11px 17px;border-radius:999px;background:#E6E7E1;font-size:14px;font-weight:600;color:#4C5A54;text-decoration:none;transition:background .18s ease,color .18s ease" style-hover="background:#DFF0E6;color:#1E6E5A">
+          <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">{{ n.mr }}</span></sc-if>
+          <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.45">·</span></sc-if>
+          <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>{{ n.en }}</span></sc-if>
+        </a>
+      </sc-for>
+    </nav>
+  </div>
+</header>
+
+<sc-if value="{{ hasStats }}">
+<section style="max-width:700px;margin-inline:auto;padding:clamp(28px,6vw,44px) clamp(16px,4vw,28px) 0">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+    <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+      <div style="background:#fff;border-radius:22px;padding:22px;animation:zoomIn .65s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s ease" style-hover="transform:scale(1.03)">
+        <span style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1;color:#14201C">{{ s.value }}</span>
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;margin-top:8px;font-family:'Mukta',sans-serif;font-size:14px;color:#5A665F">{{ s.mr }}</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-size:13.5px;color:#7C867F">{{ s.en }}</span></sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<section style="max-width:700px;margin-inline:auto;padding:clamp(28px,6vw,44px) clamp(16px,4vw,28px) 0">
+  <div style="display:flex;flex-direction:column;gap:14px;padding-bottom:clamp(40px,10vw,90px)">
+    <div style="position:sticky;top:76px;background:#fff;border-radius:26px;padding:clamp(22px,5vw,30px);display:flex;gap:clamp(16px,4vw,22px);align-items:center;box-shadow:0 10px 30px rgba(20,32,28,.05)">
+      <image-slot id="v3-doodle-1" shape="rounded" radius="18" fit="contain" style="width:clamp(76px,19vw,104px);height:clamp(76px,19vw,104px);flex:0 0 auto;display:block" placeholder="Doodle"></image-slot>
+      <div>
+        <span aria-hidden="true" style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;color:#8FD3B6;margin-bottom:6px">01</span>
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Baloo Bhai 2',sans-serif;font-weight:500;font-size:clamp(19px,4.6vw,22px);line-height:1.38;color:#14201C">पूर्ण गोपनीयता राखली जाईल.</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-size:15px;line-height:1.5;color:#5A665F;margin-top:.35em">Whatever you say stays between us.</span></sc-if>
+      </div>
+    </div>
+    <div style="position:sticky;top:92px;background:#fff;border-radius:26px;padding:clamp(22px,5vw,30px);display:flex;gap:clamp(16px,4vw,22px);align-items:center;box-shadow:0 10px 30px rgba(20,32,28,.05)">
+      <image-slot id="v3-doodle-2" shape="rounded" radius="18" fit="contain" style="width:clamp(76px,19vw,104px);height:clamp(76px,19vw,104px);flex:0 0 auto;display:block" placeholder="Doodle"></image-slot>
+      <div>
+        <span aria-hidden="true" style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;color:#8FD3B6;margin-bottom:6px">02</span>
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Baloo Bhai 2',sans-serif;font-weight:500;font-size:clamp(19px,4.6vw,22px);line-height:1.38;color:#14201C">कोणताही न्याय केला जाणार नाही.</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-size:15px;line-height:1.5;color:#5A665F;margin-top:.35em">No lectures, no judgement.</span></sc-if>
+      </div>
+    </div>
+    <div style="position:sticky;top:108px;background:#fff;border-radius:26px;padding:clamp(22px,5vw,30px);display:flex;gap:clamp(16px,4vw,22px);align-items:center;box-shadow:0 10px 30px rgba(20,32,28,.05)">
+      <image-slot id="v3-doodle-3" shape="rounded" radius="18" fit="contain" style="width:clamp(76px,19vw,104px);height:clamp(76px,19vw,104px);flex:0 0 auto;display:block" placeholder="Doodle"></image-slot>
+      <div>
+        <span aria-hidden="true" style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;color:#8FD3B6;margin-bottom:6px">03</span>
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Baloo Bhai 2',sans-serif;font-weight:500;font-size:clamp(19px,4.6vw,22px);line-height:1.38;color:#14201C">प्रामाणिक मार्गदर्शन दिलं जाईल.</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-size:15px;line-height:1.5;color:#5A665F;margin-top:.35em">Honest guidance, even when it's hard to hear.</span></sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="margin-top:clamp(30px,7vw,48px);background:#DFF0E6;padding-block:clamp(38px,9vw,68px);scroll-margin-top:70px">
+  <div style="max-width:700px;margin-inline:auto;padding-inline:clamp(16px,4vw,28px);animation:zoomIn .8s cubic-bezier(.2,.8,.2,1) both">
+    <p style="font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1E6E5A;display:flex;gap:8px;flex-wrap:wrap">
+      <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">मी कोण आहे</span></sc-if>
+      <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.5">·</span></sc-if>
+      <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>About me</span></sc-if>
+    </p>
+
+    <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,32px);align-items:flex-end">
+      <image-slot id="v3-about-portrait" shape="rounded" radius="28" fit="cover" style="width:clamp(180px,46vw,250px);height:clamp(220px,56vw,300px);flex:0 0 auto;display:block" placeholder="Your photo"></image-slot>
+      <div style="flex:1 1 250px;min-width:230px">
+        <sc-if value="{{ hasHostName }}"><span style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,7vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1.1;color:#14201C">{{ hostName }}</span></sc-if>
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;margin-top:14px;font-family:'Baloo Bhai 2',sans-serif;font-weight:500;font-size:clamp(22px,5.6vw,30px);line-height:1.4;color:#14201C">मी कोणी थेरपिस्ट नाही. मी फक्त ऐकते — न्याय न करता. कारण मलाही असा काळ गेलाय जेव्हा मनातलं सांगायला कोणीच नव्हतं.</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;margin-top:14px;font-size:clamp(16.5px,4.2vw,19px);line-height:1.62;color:#3E4C46">I'm not a therapist. I just listen, without judging. Because I've had days where there was no one to tell things to either.</span></sc-if>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:26px">
+      <a href="{{ instagramUrl }}" style="display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:14px 20px;border-radius:999px;background:#14201C;color:#F4F4F0;text-decoration:none;font-size:15px;font-weight:600;transition:background .18s ease,transform .18s ease" style-hover="background:#1E6E5A;transform:scale(1.03)">
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">इन्स्टाग्रामवर मला भेटा</span></sc-if>
+        <sc-if value="{{ enMain }}"><span>Find me on Instagram</span></sc-if>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a href="{{ youtubeUrl }}" style="display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:14px 20px;border-radius:999px;background:#fff;color:#14201C;text-decoration:none;font-size:15px;font-weight:600;transition:background .18s ease,transform .18s ease" style-hover="background:#F3DE9E;transform:scale(1.03)">
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">YouTube वर व्हिडिओ</span></sc-if>
+        <sc-if value="{{ enMain }}"><span>Videos on YouTube</span></sc-if>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="channel" style="max-width:700px;margin-inline:auto;padding:clamp(28px,6vw,44px) clamp(16px,4vw,28px) 0;scroll-margin-top:70px">
+  <div style="background:#14201C;border-radius:32px;padding:clamp(22px,5vw,32px);display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,26px);align-items:center;animation:zoomIn .75s cubic-bezier(.2,.8,.2,1) .05s both">
+    <image-slot id="v3-channel-thumb" shape="rounded" radius="18" fit="cover" style="width:clamp(180px,44vw,240px);height:clamp(112px,26vw,150px);flex:0 0 auto;display:block" placeholder="A video thumbnail"></image-slot>
+    <div style="flex:1 1 230px;min-width:210px">
+      <p style="font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8FD3B6;display:flex;gap:8px;flex-wrap:wrap">
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">बोलण्यापूर्वी</span></sc-if>
+        <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.5">·</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>Before you talk</span></sc-if>
+      </p>
+      <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;margin-top:10px;font-family:'Baloo Bhai 2',sans-serif;font-weight:500;font-size:clamp(19px,4.8vw,24px);line-height:1.4;color:#fff">आधी माझे व्हिडिओ पाहा — मी कशी बोलते ते कळेल.</span></sc-if>
+      <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;margin-top:10px;font-size:15.5px;line-height:1.6;color:#B9C4BD">Watch a few videos first — you'll know how I talk before you book.</span></sc-if>
+      <a href="{{ youtubeUrl }}" style="display:inline-flex;align-items:center;gap:9px;margin-top:18px;min-height:52px;padding:14px 22px;border-radius:999px;background:#F4F4F0;color:#14201C;text-decoration:none;font-size:15.5px;font-weight:700;transition:background .18s ease,transform .18s ease" style-hover="background:#8FD3B6;transform:scale(1.03)" style-active="transform:scale(.98)">
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">चॅनल पाहा</span></sc-if>
+        <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.45">·</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>Visit the channel</span></sc-if>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:700px;margin-inline:auto;padding:clamp(28px,6vw,44px) clamp(16px,4vw,28px) 0">
+  <p style="font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1E6E5A;display:flex;gap:8px;flex-wrap:wrap">
+    <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">कशाबद्दल बोलायचं?</span></sc-if>
+    <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.5">·</span></sc-if>
+    <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>What can we talk about?</span></sc-if>
+  </p>
+  <div style="margin-top:12px">
+    <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Baloo Bhai 2',sans-serif;font-weight:600;font-size:clamp(22px,5.6vw,30px);line-height:1.32;color:#14201C">जे तुम्ही कोणालाच सांगू शकत नाही, ते इथे सांगा.</span></sc-if>
+    <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(21px,5.2vw,28px);line-height:1.15;letter-spacing:-.02em;color:#1E6E5A;margin-top:.3em">The thing you can't tell anyone — start there.</span></sc-if>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center">
+    <image-slot id="v3-topics-doodle" shape="rounded" radius="20" fit="contain" style="width:clamp(96px,24vw,130px);height:clamp(96px,24vw,130px);flex:0 0 auto;display:block" placeholder="Doodle"></image-slot>
+    <image-slot id="v3-topics-band" shape="rounded" radius="20" fit="cover" style="flex:1 1 200px;min-width:180px;height:clamp(96px,24vw,130px);display:block" placeholder="A quiet image"></image-slot>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:20px">
+    <sc-for list="{{ topics }}" as="t" hint-placeholder-count="6">
+      <button type="button" onClick="{{ t.pick }}" style="background:#fff;border:0;border-radius:999px;padding:13px 19px;min-height:50px;font-family:inherit;font-size:15px;cursor:pointer;color:#14201C;display:inline-flex;align-items:center;gap:7px;transition:background .18s ease,transform .12s ease" style-hover="background:#DFF0E6;transform:scale(1.04)" style-active="transform:scale(.95)">
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="font-weight:600">{{ t.en }}</span></sc-if>
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif;color:#5A665F">{{ t.mr }}</span></sc-if>
+      </button>
+    </sc-for>
+    <div style="border:1.5px dashed #C9CFC9;border-radius:999px;padding:13px 19px;min-height:50px;font-size:15px;color:#7C867F;display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap">
+      <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">…आणि तुमचं स्वतःचं काहीही</span></sc-if>
+      <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>…and anything of your own</span></sc-if>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="max-width:700px;margin-inline:auto;padding:clamp(28px,6vw,44px) clamp(16px,4vw,28px) 0;scroll-margin-top:70px">
+  <p style="font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1E6E5A;display:flex;gap:8px;flex-wrap:wrap">
+    <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">कसं चालतं</span></sc-if>
+    <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.5">·</span></sc-if>
+    <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>How it works</span></sc-if>
+  </p>
+  <div style="margin-top:16px;display:grid;gap:10px">
+    <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+      <div style="background:#fff;border-radius:22px;padding:20px;display:flex;gap:16px;align-items:flex-start;animation:slideR .7s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s ease" style-hover="transform:scale(1.012)">
+        <span aria-hidden="true" style="flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:999px;background:#F3DE9E;color:#14201C">
+          <sc-if value="{{ s.i1 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a5 5 0 0 0 0-10"></path></svg></sc-if>
+          <sc-if value="{{ s.i2 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg></sc-if>
+          <sc-if value="{{ s.i3 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3 8 3z"></path><path d="m9 12 2 2 4-4"></path></svg></sc-if>
+          <sc-if value="{{ s.i4 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"></path></svg></sc-if>
+        </span>
+        <div>
+          <span style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:#8A968F;margin-bottom:3px">{{ s.n }} / 4</span>
+          <h3 style="font-size:16.5px;font-weight:700;display:flex;gap:8px;flex-wrap:wrap">
+            <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">{{ s.hmr }}</span></sc-if>
+            <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.4;font-weight:400">·</span></sc-if>
+            <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>{{ s.hen }}</span></sc-if>
+          </h3>
+          <p style="font-size:15px;color:#5A665F;margin-top:3px">
+            <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif">{{ s.pmr }}</span></sc-if>
+            <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block">{{ s.pen }}</span></sc-if>
+          </p>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="reviews" style="max-width:700px;margin-inline:auto;padding:clamp(28px,6vw,44px) clamp(16px,4vw,28px) 0;scroll-margin-top:70px">
+  <p style="font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1E6E5A;display:flex;gap:8px;flex-wrap:wrap">
+    <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">बोललेल्यांचं म्हणणं</span></sc-if>
+    <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.5">·</span></sc-if>
+    <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>Reviews</span></sc-if>
+  </p>
+  <div id="v3-review-track" style="margin-top:18px;display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px">
+    <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+      <div style="flex:0 0 100%;scroll-snap-align:start;background:#fff;border-radius:30px;padding:clamp(28px,7vw,44px);min-height:clamp(230px,52vw,290px);display:flex;flex-direction:column;justify-content:center;animation:zoomIn .7s cubic-bezier(.2,.8,.2,1) both">
+        <span aria-hidden="true" style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:58px;line-height:.7;color:#DFF0E6">“</span>
+        <sc-if value="{{ r.empty }}">
+          <span style="display:block;margin-top:14px;font-size:16px;color:#9BA5A0">
+            <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif">इथे खरी कमेंट येईल.</span></sc-if>
+            <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block">A real comment goes here.</span></sc-if>
+          </span>
+        </sc-if>
+        <sc-if value="{{ r.filled }}">
+          <span style="display:block;margin-top:18px;font-family:'Baloo Bhai 2',sans-serif;font-weight:500;font-size:clamp(22px,5.6vw,30px);line-height:1.42;color:#14201C">{{ r.text }}</span>
+        </sc-if>
+        <span style="display:block;margin-top:20px;font-size:15px;font-weight:600;color:#7C867F">{{ r.attr }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:16px;display:flex;align-items:center;gap:12px">
+    <div style="flex:1 1 auto;display:flex;gap:6px">
+      <sc-for list="{{ reviewDots }}" as="d" hint-placeholder-count="3">
+        <sc-if value="{{ d.on }}"><button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" style="border:0;padding:0;width:26px;height:8px;border-radius:999px;background:#1E6E5A;cursor:pointer;transition:width .25s ease,background .25s ease"></button></sc-if>
+        <sc-if value="{{ d.off }}"><button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" style="border:0;padding:0;width:8px;height:8px;border-radius:999px;background:#CFD5CF;cursor:pointer;transition:width .25s ease,background .25s ease" style-hover="background:#8FD3B6"></button></sc-if>
+      </sc-for>
+    </div>
+    <div style="flex:0 0 auto;display:flex;gap:8px">
+      <button type="button" onClick="{{ reviewPrev }}" aria-label="Previous review" style="width:46px;height:46px;border:0;border-radius:999px;background:#fff;color:#14201C;font-size:17px;cursor:pointer;font-family:inherit;transition:background .18s ease,transform .18s ease" style-hover="background:#DFF0E6;transform:scale(1.06)" style-active="transform:scale(.94)">←</button>
+      <button type="button" onClick="{{ reviewNext }}" aria-label="Next review" style="width:46px;height:46px;border:0;border-radius:999px;background:#fff;color:#14201C;font-size:17px;cursor:pointer;font-family:inherit;transition:background .18s ease,transform .18s ease" style-hover="background:#DFF0E6;transform:scale(1.06)" style-active="transform:scale(.94)">→</button>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="margin-top:clamp(30px,7vw,48px);background:#DFF0E6;border-radius:clamp(28px,7vw,40px) clamp(28px,7vw,40px) 0 0;padding-block:clamp(32px,7vw,52px);scroll-margin-top:60px">
+  <div style="max-width:700px;margin-inline:auto;padding-inline:clamp(16px,4vw,28px)">
+    <p style="font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1E6E5A;display:flex;gap:8px;flex-wrap:wrap">
+      <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">बुकिंग</span></sc-if>
+      <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.5">·</span></sc-if>
+      <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>Booking</span></sc-if>
+    </p>
+    <div style="margin-top:12px">
+      <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Baloo Bhai 2',sans-serif;font-weight:600;font-size:clamp(22px,5.6vw,30px);line-height:1.32;color:#14201C">दोन मिनिटांत बुक होईल.</span></sc-if>
+      <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(21px,5.2vw,28px);line-height:1.15;letter-spacing:-.02em;color:#1E6E5A;margin-top:.25em">Takes two minutes to book.</span></sc-if>
+    </div>
+
+    <div style="background:#fff;border-radius:28px;padding:clamp(20px,5vw,30px);margin-top:20px;animation:zoomIn .75s cubic-bezier(.2,.8,.2,1) both">
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px">
+          <span style="font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7C867F">{{ stepCount }}</span>
+          <span style="font-size:13.5px;font-weight:700;color:#14201C;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end">
+            <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">{{ stepTitleMr }}</span></sc-if>
+            <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.4;font-weight:400">·</span></sc-if>
+            <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>{{ stepTitleEn }}</span></sc-if>
+          </span>
+        </div>
+        <div aria-hidden="true" style="display:flex;gap:5px;margin-bottom:22px">
+          <sc-for list="{{ stepDots }}" as="d" hint-placeholder-count="5">
+            <sc-if value="{{ d.on }}"><span style="flex:1 1 0;height:5px;border-radius:999px;background:#1E6E5A"></span></sc-if>
+            <sc-if value="{{ d.off }}"><span style="flex:1 1 0;height:5px;border-radius:999px;background:#E6E7E1"></span></sc-if>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="margin-bottom:14px">
+              <label for="w-name" style="display:block;font-size:14px;font-weight:700;margin-bottom:6px">
+                <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block">Name</span></sc-if>
+                <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif;font-weight:400;color:#5A665F;font-size:13.5px">नाव</span></sc-if>
+              </label>
+              <input id="w-name" type="text" autocomplete="name" value="{{ vName }}" onChange="{{ onName }}" style="width:100%;padding:15px 16px;border:0;border-radius:16px;background:#F4F4F0;font-family:inherit;font-size:16px;color:#14201C;transition:box-shadow .18s ease,background .18s ease" style-focus="outline:none;background:#fff;box-shadow:0 0 0 2px #1E6E5A" />
+            </div>
+            <div style="margin-bottom:14px">
+              <label for="w-insta" style="display:block;font-size:14px;font-weight:700;margin-bottom:6px">
+                <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block">Instagram username</span></sc-if>
+                <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif;font-weight:400;color:#5A665F;font-size:13.5px">इन्स्टाग्राम युझरनेम — इथेच Meet लिंक येईल</span></sc-if>
+                <sc-if value="{{ enMain }}"><span style="display:block;font-weight:400;color:#5A665F;font-size:13.5px">the Meet link is sent here</span></sc-if>
+              </label>
+              <input id="w-insta" type="text" placeholder="@username" value="{{ vInsta }}" onChange="{{ onInsta }}" style="width:100%;padding:15px 16px;border:0;border-radius:16px;background:#F4F4F0;font-family:inherit;font-size:16px;color:#14201C;transition:box-shadow .18s ease,background .18s ease" style-focus="outline:none;background:#fff;box-shadow:0 0 0 2px #1E6E5A" />
+            </div>
+            <div style="margin-bottom:14px">
+              <label for="w-email" style="display:block;font-size:14px;font-weight:700;margin-bottom:6px">
+                <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block">Email</span></sc-if>
+                <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif;font-weight:400;color:#5A665F;font-size:13.5px">ईमेल — सेशनची वेळ इथेही येईल</span></sc-if>
+              </label>
+              <input id="w-email" type="email" inputmode="email" placeholder="you@example.com" value="{{ vEmail }}" onChange="{{ onEmail }}" style="width:100%;padding:15px 16px;border:0;border-radius:16px;background:#F4F4F0;font-family:inherit;font-size:16px;color:#14201C;transition:box-shadow .18s ease,background .18s ease" style-focus="outline:none;background:#fff;box-shadow:0 0 0 2px #1E6E5A" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div style="margin-bottom:14px">
+                <label for="w-city" style="display:block;font-size:14px;font-weight:700;margin-bottom:6px">
+                  <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block">City</span></sc-if>
+                  <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif;font-weight:400;color:#5A665F;font-size:13.5px">शहर</span></sc-if>
+                </label>
+                <input id="w-city" type="text" value="{{ vCity }}" onChange="{{ onCity }}" style="width:100%;padding:15px 16px;border:0;border-radius:16px;background:#F4F4F0;font-family:inherit;font-size:16px;color:#14201C;transition:box-shadow .18s ease,background .18s ease" style-focus="outline:none;background:#fff;box-shadow:0 0 0 2px #1E6E5A" />
+              </div>
+              <div style="margin-bottom:14px">
+                <label for="w-age" style="display:block;font-size:14px;font-weight:700;margin-bottom:6px">
+                  <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block">Age</span></sc-if>
+                  <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif;font-weight:400;color:#5A665F;font-size:13.5px">वय</span></sc-if>
+                </label>
+                <input id="w-age" type="number" inputmode="numeric" min="13" max="99" value="{{ vAge }}" onChange="{{ onAge }}" style="width:100%;padding:15px 16px;border:0;border-radius:16px;background:#F4F4F0;font-family:inherit;font-size:16px;color:#14201C;transition:box-shadow .18s ease,background .18s ease" style-focus="outline:none;background:#fff;box-shadow:0 0 0 2px #1E6E5A" />
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ s2 }}">
+          <div>
+            <p style="font-size:15px;color:#5A665F;margin-bottom:14px">
+              <sc-if value="{{ showMr }}"><span style="display:block;font-family:'Mukta',sans-serif">कोणत्या विषयावर मार्गदर्शन हवं आहे?</span></sc-if>
+              <sc-if value="{{ showEn }}"><span style="display:block">What do you need help with?</span></sc-if>
+            </p>
+            <div style="display:grid;gap:8px">
+              <sc-for list="{{ topicChoices }}" as="t" hint-placeholder-count="7">
+                <sc-if value="{{ t.on }}">
+                  <button type="button" onClick="{{ t.pick }}" aria-pressed="true" style="text-align:left;background:#14201C;border:0;border-radius:16px;padding:15px 18px;min-height:56px;font-family:inherit;font-size:15.5px;font-weight:600;color:#F4F4F0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px">
+                    <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:baseline">
+                      <sc-if value="{{ showEn }}"><span>{{ t.en }}</span></sc-if>
+                      <sc-if value="{{ showMr }}"><span style="font-family:'Mukta',sans-serif;font-weight:400;opacity:.75">{{ t.mr }}</span></sc-if>
+                    </span>
+                    <span aria-hidden="true">✓</span>
+                  </button>
+                </sc-if>
+                <sc-if value="{{ t.off }}">
+                  <button type="button" onClick="{{ t.pick }}" aria-pressed="false" style="text-align:left;background:#F4F4F0;border:0;border-radius:16px;padding:15px 18px;min-height:56px;font-family:inherit;font-size:15.5px;color:#14201C;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;transition:background .18s ease" style-hover="background:#DFF0E6">
+                    <sc-if value="{{ showEn }}"><span style="font-weight:600">{{ t.en }}</span></sc-if>
+                    <sc-if value="{{ showMr }}"><span style="font-family:'Mukta',sans-serif;color:#5A665F">{{ t.mr }}</span></sc-if>
+                  </button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ s3 }}">
+          <div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid #EAEAE4">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1">₹210</span>
+              <span style="font-size:13.5px;color:#5A665F;text-align:right">
+                <sc-if value="{{ showMr }}"><span style="display:block;font-family:'Mukta',sans-serif">१६ मिनिटं 1-on-1</span></sc-if>
+                <sc-if value="{{ showEn }}"><span style="display:block">16 min 1-on-1</span></sc-if>
+              </span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+              <image-slot id="v3-upi-qr" shape="rounded" radius="16" fit="contain" style="width:132px;height:132px;flex:0 0 auto;display:block" placeholder="Drop your UPI QR"></image-slot>
+              <div style="flex:1 1 200px;min-width:190px">
+                <div style="background:#F3DE9E;border-radius:20px;padding:16px 18px">
+                  <span style="display:block;color:#5A5233;font-size:12.5px;margin-bottom:3px">
+                    <sc-if value="{{ showMr }}"><span style="display:block;font-family:'Mukta',sans-serif">UPI ID वर पाठवा</span></sc-if>
+                    <sc-if value="{{ showEn }}"><span style="display:block">Send to this UPI ID</span></sc-if>
+                  </span>
+                  <span style="display:block;font-weight:700;font-size:15.5px;word-break:break-all;color:#14201C">{{ upiId }}</span>
+                  <button type="button" onClick="{{ copyUpi }}" style="margin-top:12px;width:100%;background:#14201C;border:0;border-radius:999px;padding:12px 18px;min-height:48px;font-size:14px;font-weight:700;cursor:pointer;color:#F4F4F0;font-family:inherit;transition:background .18s ease,transform .12s ease" style-hover="background:#1E6E5A" style-active="transform:scale(.97)">
+                    <sc-if value="{{ notCopied }}" hint-placeholder-val="{{ true }}"><span>Copy UPI ID</span></sc-if>
+                    <sc-if value="{{ copied }}"><span>Copied ✓</span></sc-if>
+                  </button>
+                </div>
+                <p style="margin-top:12px;font-size:13.5px;color:#5A665F">
+                  <sc-if value="{{ showMr }}"><span style="display:block;font-family:'Mukta',sans-serif">पेमेंट झाल्यावर स्क्रीनशॉट काढा — पुढच्या स्टेपला लागेल.</span></sc-if>
+                  <sc-if value="{{ showEn }}"><span style="display:block">Take a screenshot after paying — you'll need it in the next step.</span></sc-if>
+                </p>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ s4 }}">
+          <div>
+            <label for="w-shot" style="position:relative;border:1.5px dashed #C9CFC9;border-radius:20px;padding:26px 18px;text-align:center;font-size:14.5px;color:#5A665F;cursor:pointer;display:block;transition:border-color .18s ease,color .18s ease,background .18s ease" style-hover="border-color:#1E6E5A;color:#1E6E5A;background:#F7FBF8">
+              <sc-if value="{{ noFile }}" hint-placeholder-val="{{ true }}">
+                <span style="display:block">
+                  <sc-if value="{{ showMr }}"><span style="display:block;font-family:'Mukta',sans-serif">पेमेंटचा स्क्रीनशॉट निवडा (max 10 MB)</span></sc-if>
+                  <sc-if value="{{ showEn }}"><span style="display:block">Choose the payment screenshot (max 10 MB)</span></sc-if>
+                </span>
+              </sc-if>
+              <sc-if value="{{ hasFile }}"><span style="display:block;color:#14201C;font-weight:700">✓ {{ fileName }}</span></sc-if>
+              <input id="w-shot" type="file" accept="image/*" onChange="{{ onFile }}" style="position:absolute;left:50%;bottom:10px;width:1px;height:1px;opacity:0" />
+            </label>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ s5 }}">
+          <div>
+            <div style="margin-bottom:14px">
+              <label for="w-phone" style="display:block;font-size:14px;font-weight:700;margin-bottom:6px">
+                <sc-if value="{{ showEn }}"><span style="display:block">Phone / WhatsApp</span></sc-if>
+                <sc-if value="{{ showMr }}"><span style="display:block;font-family:'Mukta',sans-serif;font-weight:400;color:#5A665F;font-size:13.5px">फोन / व्हॉट्सअ‍ॅप नंबर</span></sc-if>
+              </label>
+              <input id="w-phone" type="tel" inputmode="tel" placeholder="+91 " value="{{ vPhone }}" onChange="{{ onPhone }}" style="width:100%;padding:15px 16px;border:0;border-radius:16px;background:#F4F4F0;font-family:inherit;font-size:16px;color:#14201C;transition:box-shadow .18s ease,background .18s ease" style-focus="outline:none;background:#fff;box-shadow:0 0 0 2px #1E6E5A" />
+            </div>
+            <div style="background:#F4F4F0;border-radius:20px;padding:16px 18px;font-size:14px;color:#5A665F">
+              <sc-for list="{{ summary }}" as="row" hint-placeholder-count="4">
+                <span style="display:flex;justify-content:space-between;gap:12px;padding:4px 0">
+                  <span style="color:#7C867F">{{ row.k }}</span>
+                  <span style="color:#14201C;font-weight:600;text-align:right;word-break:break-word">{{ row.v }}</span>
+                </span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ hasError }}">
+          <p style="margin-top:14px;font-size:13.5px;color:#A8452F;font-weight:700">
+            <sc-if value="{{ showMr }}"><span style="display:block;font-family:'Mukta',sans-serif">{{ errorMr }}</span></sc-if>
+            <sc-if value="{{ showEn }}"><span style="display:block">{{ errorEn }}</span></sc-if>
+          </p>
+        </sc-if>
+
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <sc-if value="{{ canBack }}">
+            <button type="button" onClick="{{ back }}" style="flex:0 0 auto;min-height:56px;padding:16px 22px;border:0;border-radius:999px;background:#F4F4F0;color:#14201C;font-weight:700;font-size:15.5px;font-family:inherit;cursor:pointer;transition:background .18s ease" style-hover="background:#E6E7E1">
+              <span style="display:flex;gap:7px;align-items:baseline">
+                <sc-if value="{{ showMr }}"><span style="font-family:'Mukta',sans-serif">मागे</span></sc-if>
+                <sc-if value="{{ isBoth }}"><span style="opacity:.45;font-weight:400">·</span></sc-if>
+                <sc-if value="{{ showEn }}"><span>Back</span></sc-if>
+              </span>
+            </button>
+          </sc-if>
+          <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ next }}" style="flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:16px 26px;border:0;border-radius:999px;background:#14201C;color:#F4F4F0;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;transition:background .18s ease,transform .16s ease" style-hover="background:#1E6E5A" style-active="transform:scale(.985)">
+              <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">पुढे</span></sc-if>
+              <sc-if value="{{ isBoth }}" hint-placeholder-val="{{ true }}"><span style="opacity:.6">·</span></sc-if>
+              <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>Next</span></sc-if>
+              <span aria-hidden="true">→</span>
+            </button>
+          </sc-if>
+          <sc-if value="{{ isLast }}">
+            <button type="button" onClick="{{ submit }}" style="flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:16px 26px;border:0;border-radius:999px;background:#1E6E5A;color:#F4F4F0;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;transition:background .18s ease,transform .16s ease" style-hover="background:#14201C" style-active="transform:scale(.985)">
+              <sc-if value="{{ showMr }}"><span style="font-family:'Mukta',sans-serif">बुकिंग पाठवा</span></sc-if>
+              <sc-if value="{{ isBoth }}"><span style="opacity:.6">·</span></sc-if>
+              <sc-if value="{{ showEn }}"><span>Send booking</span></sc-if>
+            </button>
+          </sc-if>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ sent }}">
+        <div style="text-align:center;padding:14px 0">
+          <div aria-hidden="true" style="width:56px;height:56px;border-radius:50%;background:#DFF0E6;color:#1E6E5A;display:grid;place-items:center;margin:0 auto 16px;font-size:24px">✓</div>
+          <sc-if value="{{ showMr }}"><span style="display:block;font-family:'Baloo Bhai 2',sans-serif;font-weight:500;font-size:18px;line-height:1.45;color:#14201C">तुमची विनंती मिळाली. पेमेंट तपासल्यावर इन्स्टाग्रामवर DM येईल.</span></sc-if>
+          <sc-if value="{{ showEn }}"><span style="display:block;font-size:15.5px;line-height:1.55;color:#5A665F;margin-top:.4em">Got it. We'll DM you on Instagram once the payment is verified.</span></sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#14201C;color:#B9C4BD;padding-block:clamp(30px,7vw,46px) 104px;font-size:14.5px">
+  <div style="max-width:700px;margin-inline:auto;padding-inline:clamp(16px,4vw,28px)">
+    <div style="background:rgba(255,255,255,.06);border-radius:22px;padding:18px;margin-bottom:20px;line-height:1.55">
+      <b style="color:#fff;display:block;margin-bottom:5px">
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif">तुम्ही खूप त्रासात असाल तर</span></sc-if>
+        <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block">If things feel heavier than this</span></sc-if>
+      </b>
+      <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Mukta',sans-serif">हे सेशन थेरपी नाही. जर तुम्हाला स्वतःला इजा करण्याचे विचार येत असतील, तर कृपया Tele-MANAS <a href="tel:14416" style="color:#fff">14416</a> वर मोफत आणि २४x७ मदत घ्या.</span></sc-if>
+      <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span style="display:block;margin-top:8px">This session is guidance, not therapy. If you are thinking of harming yourself, please call Tele-MANAS <a href="tel:14416" style="color:#fff">14416</a> — free, 24×7.</span></sc-if>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+      <sc-for list="{{ socialLinks }}" as="s" hint-placeholder-count="5">
+        <a href="{{ s.href }}" style="display:inline-flex;align-items:center;min-height:46px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:background .18s ease" style-hover="background:rgba(255,255,255,.18)">{{ s.label }}</a>
+      </sc-for>
+    </div>
+    <p style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;color:#8A968F;font-size:13.5px">
+      <span>© {{ year }}</span>
+      <span style="opacity:.5">·</span>
+      <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">वैयक्तिक मार्गदर्शन सेशन्स</span></sc-if>
+      <sc-if value="{{ showEn }}" hint-placeholder-val="{{ true }}"><span>Personal guidance sessions</span></sc-if>
+    </p>
+  </div>
+</footer>
+
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px clamp(16px,4vw,28px) calc(10px + env(safe-area-inset-bottom));background:rgba(244,244,240,.92);backdrop-filter:blur(12px);border-top:1px solid #E2E2DC">
+  <div style="max-width:700px;margin-inline:auto;display:flex;align-items:center;gap:12px">
+    <span style="flex:1 1 auto;display:flex;flex-direction:column;line-height:1.2">
+      <strong style="font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:600;letter-spacing:-.02em;color:#14201C">₹210</strong>
+      <span style="font-size:12.5px;color:#5A665F">
+        <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">१६ मिनिटं</span></sc-if>
+        <sc-if value="{{ enMain }}"><span>16 minutes</span></sc-if>
+      </span>
+    </span>
+    <a href="#book" style="flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 24px;border-radius:999px;background:#14201C;color:#F4F4F0;font-weight:700;font-size:15.5px;text-decoration:none;transition:background .18s ease,transform .16s ease" style-hover="background:#1E6E5A" style-active="transform:scale(.97)">
+      <sc-if value="{{ showMr }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Mukta',sans-serif">बुक करा</span></sc-if>
+      <sc-if value="{{ enMain }}"><span>Book</span></sc-if>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;hostName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;About&quot;},&quot;reviews&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Reviews&quot;},&quot;statSessions&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Stats&quot;},&quot;statCities&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Stats&quot;},&quot;upiId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;yourname@okaxis&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Booking&quot;},&quot;instagramUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://instagram.com/&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;youtubeUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://youtube.com/&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;hello@example.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;phone&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;defaultLang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;both&quot;,&quot;mr&quot;,&quot;en&quot;],&quot;default&quot;:&quot;both&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Language&quot;}}">
+class Component extends DCLogic {
+  state = {
+    lang: null, copied: false, sent: false, step: 1,
+    name: "", city: "", age: "", topic: "", insta: "", email: "", phone: "",
+    fileName: "", errKey: "", rIndex: 0
+  };
+
+  componentDidMount() {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && typeof IntersectionObserver === "function") this._startMotion();
+    this._bindTrack();
+    let lang = this.props.defaultLang || "both";
+    try {
+      const q = new URLSearchParams(location.search).get("lang");
+      if (q === "mr" || q === "en" || q === "both") lang = q;
+    } catch (e) {}
+    this.setState({ lang });
+  }
+
+  // Section entrances are plain CSS @keyframes on the elements themselves, so content is
+  // never hidden by script. JS only drives the hero parallax, on already-visible pixels.
+  _startMotion() {
+    const frame = document.getElementById("v3-hero-frame");
+    const par = document.getElementById("v3-hero-par");
+    if (frame && par) {
+      let running = false;
+      const tick = () => {
+        if (!running) return;
+        const r = frame.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
+        par.style.transform = "translateY(" + (p * 64).toFixed(1) + "px) scale(" + (1 + p * 0.07).toFixed(3) + ")";
+        this._raf = requestAnimationFrame(tick);
+      };
+      this._heroIO = new IntersectionObserver((entries) => {
+        const vis = entries.some((e) => e.isIntersecting);
+        if (vis && !running) { running = true; tick(); }
+        else if (!vis) { running = false; cancelAnimationFrame(this._raf); }
+      }, { threshold: 0 });
+      this._heroIO.observe(frame);
+    }
+  }
+
+  componentDidUpdate() { this._bindTrack(); }
+
+  componentWillUnmount() {
+    if (this._heroIO) this._heroIO.disconnect();
+    cancelAnimationFrame(this._raf);
+    clearTimeout(this._t);
+  }
+
+  lang() { return this.state.lang || this.props.defaultLang || "both"; }
+
+  // Single source of truth: the track's own scrollLeft. Buttons only move the track
+  // (direct assignment — smooth behavior comes from the element's CSS, not scrollTo),
+  // and rIndex is derived from the track's scroll event, so swipes stay in sync too.
+  _bindTrack = () => {
+    const track = document.getElementById("v3-review-track");
+    if (!track || track.dataset.bound) return;
+    track.dataset.bound = "1";
+    track.addEventListener("scroll", () => {
+      const idx = this._nearestIndex(track);
+      if (idx !== this.state.rIndex) this.setState({ rIndex: idx });
+    }, { passive: true });
+  };
+
+  // Snap points are the children's own offsets (card width + gap), not clientWidth.
+  _nearestIndex(track) {
+    const kids = track.children;
+    let best = 0, bestD = Infinity;
+    for (let i = 0; i < kids.length; i++) {
+      const d = Math.abs(kids[i].offsetLeft - track.scrollLeft);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+
+  goReview = (i) => {
+    const track = document.getElementById("v3-review-track");
+    if (!track) return;
+    const kids = track.children;
+    const idx = Math.min(kids.length - 1, Math.max(0, i));
+    track.scrollLeft = kids[idx].offsetLeft;
+    requestAnimationFrame(() => this.setState({ rIndex: this._nearestIndex(track) }));
+  };
+
+  setLang = (code) => {
+    this.setState({ lang: code });
+    document.documentElement.lang = code === "en" ? "en" : "mr";
+  };
+
+  copyUpi = async () => {
+    const id = this.props.upiId || "yourname@okaxis";
+    try { await navigator.clipboard.writeText(id); } catch (e) {}
+    this.setState({ copied: true });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ copied: false }), 2000);
+  };
+
+  errors = {
+    details: { mr: "नाव, शहर आणि वय भरा (वय १३–९९).", en: "Fill your name, city and age (13–99)." },
+    topic: { mr: "एक विषय निवडा.", en: "Pick one topic." },
+    file: { mr: "पेमेंटचा स्क्रीनशॉट जोडा.", en: "Add the payment screenshot." },
+    contact1: { mr: "इन्स्टाग्राम युझरनेम आणि बरोबर ईमेल भरा.", en: "Add your Instagram username and a valid email." },
+    contact: { mr: "१० अंकी फोन नंबर भरा.", en: "Add a 10-digit phone number." }
+  };
+
+  validate(step) {
+    const s = this.state;
+    if (step === 1) {
+      const age = parseInt(s.age, 10);
+      const okMail1 = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim());
+      if (!s.name.trim() || !s.city.trim() || !age || age < 13 || age > 99) return "details";
+      if (!s.insta.trim() || !okMail1) return "contact1";
+    }
+    if (step === 2 && !s.topic) return "topic";
+    if (step === 4 && !s.fileName) return "file";
+    if (step === 5) {
+      const digits = s.phone.replace(/[^0-9]/g, "");
+      if (digits.length < 10) return "contact";
+    }
+    return "";
+  }
+
+  next = () => {
+    const err = this.validate(this.state.step);
+    if (err) { this.setState({ errKey: err }); return; }
+    this.setState((st) => ({ step: Math.min(5, st.step + 1), errKey: "" }));
+  };
+
+  back = () => this.setState((st) => ({ step: Math.max(1, st.step - 1), errKey: "" }));
+
+  submit = () => {
+    const err = this.validate(5);
+    if (err) { this.setState({ errKey: err }); return; }
+    const s = this.state;
+    // TODO (backend): POST this payload (plus the screenshot File) to Formspree / Web3Forms / your own endpoint.
+    console.log("Booking payload:", {
+      name: s.name, city: s.city, age: s.age, topic: s.topic,
+      instagram: s.insta, email: s.email, phone: s.phone, screenshot: s.fileName
+    });
+    this.setState({ sent: true, errKey: "" });
+  };
+
+  renderVals() {
+    const lang = this.lang();
+    const p = this.props;
+    const st = this.state;
+    const step = st.step;
+
+    const topicPairs = [
+      ["Relationship", "रिलेशनशिप"], ["Breakup", "ब्रेकअप"], ["Family", "परिवार"],
+      ["Social", "सामाजिक"], ["Crush", "क्रश"], ["Communication", "संवाद"], ["Something else", "इतर काही"]
+    ];
+
+    const topics = topicPairs.slice(0, 6).map(([en, mr]) => ({
+      en, mr,
+      pick: () => {
+        this.setState({ topic: en + " | " + mr, step: 2, errKey: "" });
+        const el = document.getElementById("book");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }));
+
+    const topicChoices = topicPairs.map(([en, mr]) => {
+      const value = en + " | " + mr;
+      return {
+        en, mr,
+        on: st.topic === value,
+        off: st.topic !== value,
+        pick: () => this.setState({ topic: value, errKey: "" })
+      };
+    });
+
+    const steps = [
+      { i1: true, n: "1", hmr: "₹210 भरा", hen: "Pay ₹210", pmr: "UPI ID किंवा QR कोडवर पेमेंट करा आणि स्क्रीनशॉट काढा.", pen: "Pay on the UPI ID or QR code and take a screenshot." },
+      { i2: true, n: "2", hmr: "फॉर्म भरा", hen: "Fill the form", pmr: "नाव, विषय, स्क्रीनशॉट आणि इन्स्टाग्राम युझरनेम — पाच छोट्या स्टेप्स.", pen: "Name, topic, screenshot and Instagram username — five short steps." },
+      { i3: true, n: "3", hmr: "पडताळणी", hen: "We verify", pmr: "पेमेंटची पडताळणी झाल्यावर तुमची वेळ ठरवली जाईल.", pen: "Once the payment is checked, your slot is fixed." },
+      { i4: true, n: "4", hmr: "Instagram DM वर लिंक", hen: "Link in your DM", pmr: "सेशनची वेळ आणि Google Meet लिंक इन्स्टाग्राम DM वर येईल.", pen: "Your timing and Google Meet link arrive in your Instagram DM." }
+    ];
+
+    const promises = [
+      { n: "01", mr: "पूर्ण गोपनीयता राखली जाईल.", en: "Whatever you say stays between us." },
+      { n: "02", mr: "कोणताही न्याय केला जाणार नाही.", en: "No lectures, no judgement." },
+      { n: "03", mr: "प्रामाणिक मार्गदर्शन दिलं जाईल.", en: "Honest guidance, even when it's hard to hear." }
+    ];
+
+    const clean = (v) => { const s = String(v == null ? "" : v).trim(); return s === "—" || s === "-" ? "" : s; };
+    const statSessions = clean(p.statSessions);
+    const statCities = clean(p.statCities);
+    const hasStats = !!(statSessions || statCities);
+    const stats = [
+      { value: statSessions, mr: "सेशन्स झाली", en: "sessions so far" },
+      { value: statCities, mr: "शहरांतून लोक", en: "cities people wrote from" },
+      { value: "16", mr: "मिनिटं, फक्त तुमची", en: "minutes, only yours" }
+    ].filter((s) => !!s.value);
+
+    const parseReviews = (raw) => String(raw || "").split("\n").map((l) => l.trim()).filter(Boolean);
+    const rawReviews = parseReviews(p.reviews);
+    const hasReviews = rawReviews.length > 0;
+    const reviews = (rawReviews.length ? rawReviews : ["", "", ""]).map((line) => {
+      const m = line.match(/^(.*?)(?:\s*[—–-]\s*([^—–-]+))?$/);
+      const text = line ? (m && m[1] ? m[1].trim() : line) : "";
+      const attr = line ? (m && m[2] ? "— " + m[2].trim() : "") : "— age, city";
+      return { text, attr, filled: !!line, empty: !line };
+    });
+    this._reviewCount = reviews.length;
+
+    const navItems = [
+      { href: "#about", mr: "मी कोण", en: "About" },
+      { href: "#reviews", mr: "कमेंट्स", en: "Reviews" },
+      { href: "#channel", mr: "व्हिडिओ", en: "Videos" },
+      { href: "#how", mr: "कसं चालतं", en: "How it works" }
+    ];
+
+    const socialLinks = [
+      ["Instagram", p.instagramUrl || "https://instagram.com/"],
+      ["YouTube", p.youtubeUrl || "https://youtube.com/"],
+      ["WhatsApp", p.whatsappNumber ? "https://wa.me/" + String(p.whatsappNumber).replace(/[^0-9]/g, "") : "https://wa.me/"],
+      ["Email", "mailto:" + (p.email || "hello@example.com")],
+      ["Phone", "tel:" + (p.phone || "+910000000000")]
+    ].map(([label, href]) => ({ label, href }));
+
+    const titles = [
+      ["तुमची माहिती", "Your details"],
+      ["विषय", "Your topic"],
+      ["पेमेंट", "Payment"],
+      ["स्क्रीनशॉट", "Screenshot"],
+      ["कुठे कळवायचं", "Where to reply"]
+    ];
+
+    const err = st.errKey ? this.errors[st.errKey] : null;
+
+    return {
+      showMr: lang !== "en",
+      showEn: lang !== "mr",
+      enMain: lang === "en",
+      isMr: lang === "mr", isBoth: lang === "both", isEn: lang === "en",
+      notMr: lang !== "mr", notBoth: lang !== "both", notEn: lang !== "en",
+      setMr: () => this.setLang("mr"), setBoth: () => this.setLang("both"), setEn: () => this.setLang("en"),
+      topics, topicChoices, steps, promises, stats, reviews, navItems, socialLinks,
+      reviewDots: reviews.map((r, i) => ({
+        on: (st.rIndex || 0) === i,
+        off: (st.rIndex || 0) !== i,
+        label: "Review " + (i + 1),
+        go: () => this.goReview(i)
+      })),
+      reviewPrev: () => this.goReview((st.rIndex || 0) - 1),
+      reviewNext: () => this.goReview((st.rIndex || 0) + 1),
+      hostName: clean(p.hostName),
+      hasHostName: !!clean(p.hostName),
+      hasStats, hasReviews,
+      instagramUrl: p.instagramUrl || "https://instagram.com/",
+      youtubeUrl: p.youtubeUrl || "https://youtube.com/",
+      upiId: p.upiId || "yourname@okaxis",
+      copyUpi: this.copyUpi,
+      copied: st.copied,
+      notCopied: !st.copied,
+      step,
+      stepCount: step + " / 5",
+      stepTitleMr: titles[step - 1][0],
+      stepTitleEn: titles[step - 1][1],
+      stepDots: [1, 2, 3, 4, 5].map((i) => ({ on: i <= step, off: i > step })),
+      s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5,
+      canBack: step > 1,
+      notLast: step < 5,
+      isLast: step === 5,
+      next: this.next, back: this.back, submit: this.submit,
+      vName: st.name, vCity: st.city, vAge: st.age, vInsta: st.insta, vEmail: st.email, vPhone: st.phone,
+      onName: (e) => this.setState({ name: e.target.value, errKey: "" }),
+      onCity: (e) => this.setState({ city: e.target.value, errKey: "" }),
+      onAge: (e) => this.setState({ age: e.target.value, errKey: "" }),
+      onInsta: (e) => this.setState({ insta: e.target.value, errKey: "" }),
+      onEmail: (e) => this.setState({ email: e.target.value, errKey: "" }),
+      onPhone: (e) => this.setState({ phone: e.target.value, errKey: "" }),
+      onFile: (e) => this.setState({ fileName: e.target.files && e.target.files[0] ? e.target.files[0].name : "", errKey: "" }),
+      fileName: st.fileName,
+      hasFile: !!st.fileName,
+      noFile: !st.fileName,
+      hasError: !!err,
+      errorMr: err ? err.mr : "",
+      errorEn: err ? err.en : "",
+      summary: [
+        { k: lang === "en" ? "Name" : "नाव", v: st.name || "—" },
+        { k: "Instagram", v: st.insta || "—" },
+        { k: lang === "en" ? "Email" : "ईमेल", v: st.email || "—" },
+        { k: lang === "en" ? "City / Age" : "शहर / वय", v: (st.city || "—") + " · " + (st.age || "—") },
+        { k: lang === "en" ? "Topic" : "विषय", v: st.topic || "—" },
+        { k: lang === "en" ? "Screenshot" : "स्क्रीनशॉट", v: st.fileName || "—" }
+      ],
+      sent: st.sent,
+      notSent: !st.sent,
+      year: new Date().getFullYear()
+    };
+  }
+}
+</script>
+</body>
+</html>
