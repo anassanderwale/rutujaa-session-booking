@@ -717,8 +717,10 @@ input::placeholder{color:var(--muted-pale)}
   width:clamp(76px,19vw,104px);height:clamp(76px,19vw,104px);
   flex:0 0 auto;border-radius:18px;
 }
+/* clamp() is (min, preferred, max) — raise the THIRD value to make this
+   bigger. A min above the max collapses to a flat width that cannot shrink. */
 .slot--portrait{
-  width:clamp(180px,46vw,250px);height:clamp(280px,74vw,400px);
+  width:clamp(200px,54vw,350px);height:clamp(280px,74vw,430px);
   flex:0 0 auto;border-radius:28px;
 }
 /* Sized like a real video: fills the column on mobile, and grows with the
