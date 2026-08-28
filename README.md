@@ -11,7 +11,7 @@ HTML/CSS/JS — no build step, no dependencies, no framework. Open
 
 ## Run it
 
-```bash
+```bashsaasc
 # any static server works
 python -m http.server 8000
 # then open http://localhost:8000
