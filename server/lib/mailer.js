@@ -40,6 +40,11 @@ if (!dryRun) {
     port: Number(SMTP_PORT) || 587,
     secure: Number(SMTP_PORT) === 465,
     auth: { user: SMTP_USER, pass: SMTP_PASS },
+    /* Avoid leaving the booking confirmation in a permanent loading state
+       when an SMTP host is unreachable or rejects a connection. */
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
   });
 }
 
