@@ -19,7 +19,7 @@ export const SITE = {
 
   /* Payment — manual UPI. */
   payment: {
-    upiId: 'rutujapatil621@ybl',
+    upiId: 'rutujaapatil621@ybl',
     payeeName: 'Rutuja Patil',
     /* The real QR lives at public/upi-qr.png. If it is ever removed the
        payment step falls back to a labelled placeholder rather than showing

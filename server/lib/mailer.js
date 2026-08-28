@@ -27,7 +27,7 @@ const {
   MAIL_DRY_RUN,
 } = process.env;
 
-export const ADMIN_TO = ADMIN_EMAIL || 'rutujapatil621@gmail.com';
+export const ADMIN_TO = ADMIN_EMAIL || 'rutujaapatil621@gmail.com';
 const FROM = MAIL_FROM || `Problem Solving Session <${ADMIN_TO}>`;
 
 const configured = Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS);
