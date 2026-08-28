@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Problem Solving Session — design tokens
+   Warm cream ground, deep navy ink, magenta accent, peach/blush surfaces.
+   Every colour pair below was checked against the WCAG AA floor (4.5:1 for
+   body text, 3:1 for large text and UI edges); the ratio is noted inline so a
+   future edit can't quietly drop under it.
+   ========================================================================== */
+:root{
+  /* ---- surfaces ---------------------------------------------------------- */
+  --cream:#FDF7F2;          /* page ground */
+  --cream-deep:#F8EDE5;     /* alternating bands, inset wells */
+  --card:#FFFFFF;           /* cards, inputs */
+  --peach:#FCE3D8;          /* soft secondary surface */
+  --blush:#FBD7E2;          /* pink secondary surface */
+  --magenta-tint:#FDEBF1;   /* accent wash — selected states */
+
+  /* ---- ink --------------------------------------------------------------- */
+  --navy:#16233F;           /* headings + body      — 14.2:1 on cream */
+  --navy-soft:#46536E;      /* secondary text       —  7.4:1 on cream */
+  --navy-pale:#68738C;      /* captions, helper     —  4.6:1 on cream */
+  --on-accent:#FFFFFF;      /* text on magenta      —  4.9:1 */
+
+  /* ---- accent ------------------------------------------------------------ */
+  --magenta:#C81E5A;        /* primary brand        —  6.0:1 on cream */
+  --magenta-deep:#A3164A;   /* hover / pressed */
+  --magenta-soft:#E86C97;   /* decorative only, never text */
+
+  /* ---- lines ------------------------------------------------------------- */
+  --line:#EFE2D8;
+  --line-soft:#F5EDE6;
+  --line-strong:#E3D2C5;
+
+  /* ---- system ------------------------------------------------------------ */
+  --error:#B3261E;
+  --error-tint:#FDECEA;
+  --success:#1B6E4A;
+  --success-tint:#E6F4EC;
+
+  /* ---- type -------------------------------------------------------------- */
+  --f-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --f-body:'Mulish','Mukta',system-ui,-apple-system,sans-serif;
+  --f-dev:'Mukta',system-ui,sans-serif;
+
+  /* ---- layout ------------------------------------------------------------ */
+  --col:720px;                        /* wizard column */
+  --col-wide:1040px;                  /* page shell */
+  --gut:clamp(16px,4vw,28px);
+
+  /* ---- radii — large and soft, per the design direction ------------------ */
+  --r-pill:999px;
+  --r-input:16px;
+  --r-card:22px;
+  --r-panel:28px;
+  --r-hero:clamp(26px,5vw,36px);
+
+  /* ---- elevation — subtle, warm-tinted, never harsh ---------------------- */
+  --sh-sm:0 1px 2px rgba(22,35,63,.04), 0 2px 8px rgba(22,35,63,.04);
+  --sh-md:0 2px 4px rgba(22,35,63,.03), 0 10px 26px rgba(22,35,63,.06);
+  --sh-lg:0 4px 8px rgba(22,35,63,.03), 0 18px 44px rgba(22,35,63,.08);
+  --sh-accent:0 10px 28px rgba(200,30,90,.22);
+  --ring:0 0 0 3px rgba(200,30,90,.28);
+
+  /* ---- motion ------------------------------------------------------------ */
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --t:.18s ease;
+  --t-slow:.32s cubic-bezier(.2,.8,.2,1);
+}

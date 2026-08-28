@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Components — buttons, fields, cards, chips, wizard chrome
+   ========================================================================== */
+
+/* --------------------------------- buttons -------------------------------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:54px;padding:15px 26px;
+  border-radius:var(--r-pill);
+  font-size:15.5px;font-weight:700;letter-spacing:.01em;
+  text-decoration:none;white-space:nowrap;
+  transition:background var(--t),color var(--t),transform var(--t),
+             box-shadow var(--t),border-color var(--t);
+}
+.btn:active{transform:scale(.975)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+.btn--primary{
+  background:var(--magenta);color:var(--on-accent);
+  box-shadow:var(--sh-accent);
+}
+.btn--primary:hover:not(:disabled){background:var(--magenta-deep)}
+
+.btn--ghost{
+  background:transparent;color:var(--navy-soft);
+  border:1.5px solid var(--line-strong);
+}
+.btn--ghost:hover:not(:disabled){
+  background:var(--card);color:var(--navy);border-color:var(--navy-pale);
+}
+
+.btn--soft{
+  background:var(--magenta-tint);color:var(--magenta-deep);
+  border:1.5px solid transparent;
+}
+.btn--soft:hover:not(:disabled){border-color:var(--magenta-soft)}
+
+.btn--block{width:100%}
+.btn--grow{flex:1 1 auto}
+.btn--sm{min-height:44px;padding:11px 18px;font-size:14px}
+
+/* --------------------------------- cards ---------------------------------- */
+.card{
+  background:var(--card);
+  border-radius:var(--r-panel);
+  box-shadow:var(--sh-md);
+  padding:clamp(20px,4vw,30px);
+}
+.card--flat{box-shadow:var(--sh-sm)}
+.card--peach{background:var(--peach);box-shadow:none}
+.card--blush{background:var(--blush);box-shadow:none}
+.card--tint{background:var(--magenta-tint);box-shadow:none}
+.card--inset{background:var(--cream-deep);box-shadow:none;border-radius:var(--r-card)}
+
+/* --------------------------------- fields --------------------------------- */
+.field{display:flex;flex-direction:column;gap:7px}
+.field__label{
+  font-size:13.5px;font-weight:700;color:var(--navy);
+  display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;
+}
+.field__hint{font-size:12.5px;font-weight:500;color:var(--navy-pale)}
+
+.input{
+  width:100%;
+  /* 16px minimum — anything smaller makes iOS Safari zoom on focus. */
+  font-size:16px;
+  padding:15px 16px;
+  border:1.5px solid var(--line);
+  border-radius:var(--r-input);
+  background:var(--card);
+  color:var(--navy);
+  transition:border-color var(--t),box-shadow var(--t),background var(--t);
+}
+.input::placeholder{color:var(--navy-pale);opacity:.75}
+.input:hover:not(:focus){border-color:var(--line-strong)}
+.input:focus{outline:none;border-color:var(--magenta);box-shadow:var(--ring)}
+.input[aria-invalid="true"]{border-color:var(--error);background:var(--error-tint)}
+
+.field__error{
+  font-size:13px;font-weight:600;color:var(--error);
+  display:flex;align-items:center;gap:6px;
+}
+
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.field-row{grid-template-columns:1fr}}
+
+/* remove the number spinners — age is typed, not stepped */
+.input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.input[type=number]::-webkit-outer-spin-button,
+.input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* ------------------------------ choice cards ------------------------------ */
+.choice{
+  display:flex;align-items:flex-start;gap:14px;
+  width:100%;text-align:left;
+  padding:17px 18px;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:var(--r-card);
+  transition:border-color var(--t),background var(--t),
+             box-shadow var(--t),transform var(--t);
+}
+.choice:hover{border-color:var(--magenta-soft);transform:translateY(-2px);box-shadow:var(--sh-sm)}
+.choice[aria-pressed="true"]{
+  border-color:var(--magenta);
+  background:var(--magenta-tint);
+  box-shadow:var(--sh-sm);
+}
+.choice__icon{
+  flex:0 0 auto;width:44px;height:44px;
+  display:grid;place-items:center;
+  border-radius:14px;
+  background:var(--peach);color:var(--magenta-deep);
+  transition:background var(--t);
+}
+.choice[aria-pressed="true"] .choice__icon{background:var(--card)}
+.choice__body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.choice__title{font-size:15.5px;font-weight:700;color:var(--navy)}
+.choice__desc{font-size:13.5px;line-height:1.45;color:var(--navy-soft)}
+.choice__tick{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--magenta);color:#fff;
+  opacity:0;transform:scale(.7);
+  transition:opacity var(--t),transform var(--t);
+}
+.choice[aria-pressed="true"] .choice__tick{opacity:1;transform:scale(1)}
+
+.choice-grid{display:grid;gap:12px}
+@media (min-width:640px){
+  .choice-grid--2{grid-template-columns:1fr 1fr}
+}
+
+/* ---------------------------------- chips --------------------------------- */
+.chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:48px;padding:12px 18px;
+  border-radius:var(--r-pill);
+  background:var(--card);
+  border:1.5px solid var(--line);
+  font-size:14.5px;font-weight:600;color:var(--navy);
+  transition:all var(--t);
+}
+.chip:hover{border-color:var(--magenta-soft);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{
+  background:var(--magenta);border-color:var(--magenta);
+  color:var(--on-accent);box-shadow:var(--sh-accent);
+}
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 13px;border-radius:var(--r-pill);
+  background:var(--magenta-tint);color:var(--magenta-deep);
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;
+}
+.tag--peach{background:var(--peach);color:#8A4A2E}
+.tag--success{background:var(--success-tint);color:var(--success)}
+
+/* -------------------------------- summary --------------------------------- */
+.summary{display:flex;flex-direction:column;gap:2px}
+.summary__row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding:13px 0;border-bottom:1px solid var(--line-soft);
+}
+.summary__row:last-child{border-bottom:0}
+.summary__k{font-size:13.5px;font-weight:600;color:var(--navy-pale);flex:0 0 auto}
+.summary__v{font-size:15px;font-weight:600;color:var(--navy);text-align:right;word-break:break-word}
+.summary__row--total .summary__k{color:var(--navy);font-size:15px}
+.summary__row--total .summary__v{font-size:22px;font-weight:800;color:var(--magenta)}
+
+/* --------------------------------- alerts --------------------------------- */
+.alert{
+  display:flex;align-items:flex-start;gap:11px;
+  padding:14px 16px;border-radius:var(--r-input);
+  font-size:14px;font-weight:600;line-height:1.5;
+}
+.alert--error{background:var(--error-tint);color:var(--error)}
+.alert--info{background:var(--cream-deep);color:var(--navy-soft)}
+.alert--success{background:var(--success-tint);color:var(--success)}
+.alert__icon{flex:0 0 auto;margin-top:1px}
+
+/* -------------------------------- spinner --------------------------------- */
+.spinner{
+  width:18px;height:18px;border-radius:50%;
+  border:2.5px solid currentColor;border-top-color:transparent;
+  animation:spin .7s linear infinite;
+}
