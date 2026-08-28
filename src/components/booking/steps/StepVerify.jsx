@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SITE } from '../../../config/site.js';
 import { Image as ImageIcon, Trash, Upload } from '../../ui/Icons.jsx';
-import { Button, TextInput } from '../../ui/index.jsx';
+import { Banner, Button, TextInput } from '../../ui/index.jsx';
 import { useBooking } from '../../../context/BookingContext.jsx';
 
 function prettyBytes(n) {
@@ -126,11 +126,7 @@ export default function StepVerify() {
         />
       ) : null}
 
-      {errors.screenshot ? (
-        <div className="alert alert--error" role="alert">
-          <span>{errors.screenshot}</span>
-        </div>
-      ) : null}
+      {errors.screenshot ? <Banner kind="error">{errors.screenshot}</Banner> : null}
 
       <TextInput
         label="Confirm your email address"
@@ -138,6 +134,7 @@ export default function StepVerify() {
         type="email"
         inputMode="email"
         placeholder="you@example.com"
+        autoComplete="email"
         autoCapitalize="none"
         spellCheck="false"
         value={data.confirmEmail}

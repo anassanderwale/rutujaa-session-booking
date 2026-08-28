@@ -22,7 +22,7 @@ export default function StepDetails() {
         label="Instagram username"
         hint="your session link is sent here"
         placeholder="@username"
-        autoComplete="username"
+        autoComplete="off"
         autoCapitalize="none"
         spellCheck="false"
         {...bind('instagram')}
@@ -50,6 +50,7 @@ export default function StepDetails() {
           label="Age"
           type="number"
           inputMode="numeric"
+          autoComplete="off"
           min="13"
           max="99"
           placeholder="18"

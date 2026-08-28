@@ -62,11 +62,20 @@
 
 .wzbar{display:flex;gap:5px;margin-bottom:26px}
 .wzbar__seg{
-  flex:1 1 0;height:6px;border-radius:var(--r-pill);
-  background:var(--line);transition:background var(--t-slow);
+  flex:1 1 0;height:6px;padding:0;border:0;border-radius:var(--r-pill);
+  background:var(--line);transition:background var(--t-slow),transform var(--t);
+  -webkit-appearance:none;appearance:none;
 }
-.wzbar__seg--done{background:var(--magenta-soft)}
+.wzbar__seg--done{background:var(--magenta-soft);cursor:pointer}
 .wzbar__seg--on{background:var(--magenta)}
+.wzbar__seg:disabled{cursor:default}
+/* A completed segment grows on hover so it reads as something you can press. */
+.wzbar__seg--done:hover{background:var(--magenta);transform:scaleY(1.55)}
+.wzbar__seg:focus-visible{outline:none;box-shadow:var(--ring)}
+@media (prefers-reduced-motion:reduce){
+  .wzbar__seg{transition:background var(--t)}
+  .wzbar__seg--done:hover{transform:none}
+}
 
 .wz-panel{animation:fadeUp .34s var(--ease) both}
 .wz-panel:focus{outline:none}
@@ -78,6 +87,22 @@
 @media (max-width:480px){
   .wz-actions{flex-direction:column-reverse}
   .wz-actions .btn{width:100%}
+
+  /* On a phone the longer steps push Continue below the fold, so it stops
+     looking like the way forward. Pinning it to the bottom keeps the next
+     action in reach without the visitor having to hunt for it. The fade
+     above the bar hints that content continues underneath. */
+  .wz-actions{
+    position:sticky;bottom:0;z-index:5;
+    margin-top:22px;padding:16px 0 max(14px,env(safe-area-inset-bottom));
+    background:var(--card);
+    box-shadow:0 -14px 20px -14px rgba(22,35,63,.16);
+  }
+  .wz-actions::before{
+    content:'';position:absolute;left:0;right:0;top:-24px;height:24px;
+    background:linear-gradient(to bottom,rgba(255,255,255,0),var(--card));
+    pointer-events:none;
+  }
 }
 
 /* -------------------------------- session --------------------------------- */

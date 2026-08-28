@@ -102,6 +102,18 @@ export default function BookingWizard() {
   const Panel = PANELS[step];
   const isLast = step === TOTAL_STEPS;
 
+  /* An error can appear on a field that has scrolled out of view — on step 2
+     there are six of them. Put the caret in the first one that failed so the
+     visitor lands on the thing they need to fix, not the top of the panel. */
+  function focusFirstInvalid() {
+    requestAnimationFrame(() => {
+      const bad = panelRef.current?.querySelector('[aria-invalid="true"]');
+      if (!bad) return;
+      bad.focus({ preventScroll: true });
+      bad.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
+  }
+
   function handleNext() {
     if (step === 4 && !data.paidAck) {
       booking.setErrors({}, `Please confirm you have sent the payment to continue.`);
@@ -111,6 +123,7 @@ export default function BookingWizard() {
     const result = validateStep(step, booking);
     if (!result.success) {
       booking.setErrors(fieldErrors(result), firstError(result));
+      focusFirstInvalid();
       return;
     }
     booking.next();
@@ -124,6 +137,7 @@ export default function BookingWizard() {
       if (!result.success) {
         booking.setErrors(fieldErrors(result), firstError(result));
         booking.goto(n);
+        focusFirstInvalid();
         return;
       }
     }
@@ -166,17 +180,32 @@ export default function BookingWizard() {
         </span>
       </div>
 
-      <div className="wzbar" role="presentation">
-        {STEPS.map((s) => (
-          <span
-            key={s.n}
-            className={
-              'wzbar__seg' +
-              (s.n < step ? ' wzbar__seg--done' : '') +
-              (s.n === step ? ' wzbar__seg--on' : '')
-            }
-          />
-        ))}
+      {/* Completed steps are reachable again. Steps ahead stay closed: they
+          have not been validated yet, so jumping forward would skip a gate. */}
+      <div className="wzbar">
+        {STEPS.map((s) => {
+          const done = s.n < step;
+          return (
+            <button
+              key={s.n}
+              type="button"
+              disabled={!done || status === 'submitting'}
+              onClick={() => booking.goto(s.n)}
+              title={done ? `Back to: ${s.title}` : s.title}
+              aria-label={
+                done
+                  ? `Go back to step ${s.n}: ${s.title}`
+                  : `Step ${s.n}: ${s.title}`
+              }
+              aria-current={s.n === step ? 'step' : undefined}
+              className={
+                'wzbar__seg' +
+                (done ? ' wzbar__seg--done' : '') +
+                (s.n === step ? ' wzbar__seg--on' : '')
+              }
+            />
+          );
+        })}
       </div>
 
       <div className="wz-panel" ref={panelRef} tabIndex={-1} key={step}>
