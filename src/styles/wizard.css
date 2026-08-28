@@ -78,7 +78,13 @@
 }
 
 .wz-panel{animation:fadeUp .34s var(--ease) both}
-.wz-panel:focus{outline:none}
+.wz-panel{animation:fadeUp .34s var(--ease) both}
+/* The panel takes focus programmatically on each step change so keyboard and
+   screen-reader users land on the new fields. That is a scripted move, not a
+   deliberate keyboard focus, so it should not paint the ring base.css gives
+   every [tabindex] element — the controls inside still show their own. */
+.wz-panel:focus,
+.wz-panel:focus-visible{outline:none;box-shadow:none}
 
 .wz-actions{
   display:flex;gap:12px;margin-top:28px;
@@ -139,8 +145,8 @@
 @media (max-width:600px){.pay-grid{grid-template-columns:1fr}}
 
 .qr{
-  width:186px;height:186px;border-radius:var(--r-card);
-  background:var(--card);padding:11px;
+  width:290px;height:290px;border-radius:var(--r-card);
+  background:var(--card);padding:14px;
   box-shadow:var(--sh-sm);
   display:grid;place-items:center;
 }

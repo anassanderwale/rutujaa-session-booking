@@ -12,7 +12,6 @@
    ========================================================================== */
 import { z } from 'zod';
 import { TOPIC_IDS } from '../config/topics.js';
-import { DAY_IDS, SLOT_IDS } from '../config/availability.js';
 
 /* Accepts "@name", "name", or a full profile URL, and stores the bare handle.
    Instagram handles are 1-30 chars of letters, digits, dot and underscore. */
@@ -92,15 +91,6 @@ export const detailsSchema = z.object({
   phone,
 });
 
-export const availabilitySchema = z.object({
-  days: z
-    .array(z.enum(DAY_IDS))
-    .min(1, 'Please choose at least one day that suits you.'),
-  slots: z
-    .array(z.enum(SLOT_IDS))
-    .min(1, 'Please choose at least one time that suits you.'),
-});
-
 /* Step 5 asks the visitor to confirm the address the details step captured,
    so a typo cannot silently swallow the confirmation email. */
 export const verifySchema = z
@@ -112,9 +102,7 @@ export const verifySchema = z
 
 /* ------------------------------ whole booking ----------------------------- */
 
-export const bookingSchema = topicSchema
-  .merge(detailsSchema)
-  .merge(availabilitySchema);
+export const bookingSchema = topicSchema.merge(detailsSchema);
 
 /* Field-level errors keyed by field name, for rendering under inputs. */
 export function fieldErrors(result) {

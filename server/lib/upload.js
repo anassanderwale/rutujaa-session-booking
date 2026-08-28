@@ -1,22 +1,25 @@
 /* ==========================================================================
    Payment screenshot handling.
 
-   Files land on disk under server/data/screenshots/ with a random name — the
-   original filename is stored as a label only, never used as a path. Type is
-   confirmed by reading the file's magic bytes rather than trusting the
-   Content-Type header or the extension, both of which the client controls.
+   The screenshot is never written to disk. Its only consumer is the admin
+   email attachment, multer already holds the bytes in memory, and the public
+   status route deliberately never returns it — so a write-then-read-back
+   round trip would buy nothing and does not work on a read-only serverless
+   filesystem anyway. The buffer is validated here and handed straight to the
+   mailer.
+
+   Type is confirmed by reading the file's magic bytes rather than trusting
+   the Content-Type header or the extension, both of which the client
+   controls.
    ========================================================================== */
-import crypto from 'node:crypto';
-import fs from 'node:fs/promises';
 import path from 'node:path';
 import multer from 'multer';
-import { UPLOAD_DIR } from './db.js';
 
 export const MAX_BYTES = 10 * 1024 * 1024;
 const ALLOWED = new Set(['image/png', 'image/jpeg']);
 
-/* Held in memory so the bytes can be checked before anything is written to
-   disk. At a 10 MB cap and this volume that is well within limits. */
+/* Held in memory: the bytes are validated and then attached to the outgoing
+   email directly. At a 10 MB cap and this volume that is well within limits. */
 export const uploader = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: MAX_BYTES, files: 1, fields: 24 },
@@ -74,13 +77,8 @@ export async function persistScreenshot(file) {
     throw new UploadError('That file is not a valid PNG or JPG image.');
   }
 
-  const stored = `${crypto.randomUUID()}${safeExtension(realType)}`;
-  const fullPath = path.join(UPLOAD_DIR, stored);
-  await fs.writeFile(fullPath, file.buffer, { mode: 0o600 });
-
   return {
-    storedName: stored,
-    fullPath,
+    buffer: file.buffer,
     label: sanitiseLabel(file.originalname),
     mime: realType,
     bytes: file.size,

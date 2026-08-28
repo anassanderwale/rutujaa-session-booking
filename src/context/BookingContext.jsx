@@ -18,8 +18,7 @@ export const STEPS = [
   { n: 3, key: 'session', title: 'Your session', sub: 'Here is exactly what you are booking.' },
   { n: 4, key: 'payment', title: 'Payment', sub: 'Pay by UPI, then come back to this page.' },
   { n: 5, key: 'verify', title: 'Verify payment', sub: 'Upload the screenshot of your payment.' },
-  { n: 6, key: 'availability', title: 'Your availability', sub: 'When are you usually free?' },
-  { n: 7, key: 'confirm', title: 'Confirm your booking', sub: 'One last look before you send it.' },
+  { n: 6, key: 'confirm', title: 'Confirm your booking', sub: 'One last look before you send it.' },
 ];
 
 export const TOTAL_STEPS = STEPS.length;
@@ -36,8 +35,6 @@ const DRAFT_FIELDS = [
   'city',
   'age',
   'phone',
-  'days',
-  'slots',
   'paidAck',
 ];
 
@@ -50,8 +47,6 @@ const initialData = {
   city: '',
   age: '',
   phone: '',
-  days: [],
-  slots: [],
   paidAck: false,
 };
 

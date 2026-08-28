@@ -8,7 +8,6 @@ import {
   useBooking,
 } from '../../context/BookingContext.jsx';
 import {
-  availabilitySchema,
   bookingSchema,
   detailsSchema,
   fieldErrors,
@@ -26,7 +25,6 @@ import StepDetails from './steps/StepDetails.jsx';
 import StepSession from './steps/StepSession.jsx';
 import StepPayment from './steps/StepPayment.jsx';
 import StepVerify from './steps/StepVerify.jsx';
-import StepAvailability from './steps/StepAvailability.jsx';
 import StepConfirm from './steps/StepConfirm.jsx';
 import StepSuccess from './StepSuccess.jsx';
 
@@ -36,8 +34,7 @@ const PANELS = {
   3: StepSession,
   4: StepPayment,
   5: StepVerify,
-  6: StepAvailability,
-  7: StepConfirm,
+  6: StepConfirm,
 };
 
 /* Which schema guards leaving which step. Steps 3 and 4 are informational —
@@ -47,9 +44,6 @@ function validateStep(step, state) {
 
   if (step === 1) return topicSchema.safeParse({ topic: data.topic });
   if (step === 2) return detailsSchema.safeParse(data);
-  if (step === 6) {
-    return availabilitySchema.safeParse({ days: data.days, slots: data.slots });
-  }
   if (step === 5) {
     if (!screenshot) {
       return {
@@ -132,7 +126,7 @@ export default function BookingWizard() {
   async function handleSubmit() {
     /* Re-check every gated step, not just the last one — a visitor can walk
        back and empty a field after it passed. */
-    for (const n of [1, 2, 5, 6]) {
+    for (const n of [1, 2, 5]) {
       const result = validateStep(n, booking);
       if (!result.success) {
         booking.setErrors(fieldErrors(result), firstError(result));
