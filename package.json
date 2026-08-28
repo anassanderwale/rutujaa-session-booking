@@ -5,16 +5,11 @@
   "type": "module",
   "description": "Problem Solving Session — a dedicated 1-on-1 consultation booking platform.",
   "scripts": {
-    "dev": "concurrently -n web,api -c magenta,cyan \"npm:dev:web\" \"npm:dev:api\"",
-    "dev:web": "vite",
-    "dev:api": "node --watch server/index.js",
+    "dev": "npx vercel dev",
     "build": "vite build",
-    "preview": "vite preview",
-    "start": "node server/index.js"
+    "preview": "vite preview"
   },
   "dependencies": {
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
     "multer": "^2.2.0",
     "nodemailer": "^9.0.6",
     "react": "^18.3.1",
@@ -23,7 +18,6 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
-    "concurrently": "^9.1.2",
     "vite": "^6.0.7"
   },
   "engines": {

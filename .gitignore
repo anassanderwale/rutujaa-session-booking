@@ -14,5 +14,3 @@ dist/
 .env
 .env.local
 
-# runtime data — bookings db, uploaded screenshots, mail outbox
-server/data/
