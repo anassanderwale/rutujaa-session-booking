@@ -49,42 +49,23 @@
   box-shadow:var(--sh-lg);
   padding:clamp(20px,4.5vw,34px);
 }
-.wizard__head{
-  display:flex;align-items:flex-start;justify-content:space-between;
-  gap:14px;margin-bottom:16px;
-}
-.wizard__count{
-  font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--magenta);white-space:nowrap;
-}
+.wizard__head{margin-bottom:24px}
 .wizard__title{font-family:var(--f-display);font-size:clamp(20px,3.6vw,26px);font-weight:600;color:var(--navy);line-height:1.2}
 .wizard__sub{font-size:14px;color:var(--navy-soft);margin-top:4px}
 
-.wzbar{display:flex;gap:5px;margin-bottom:26px}
-.wzbar__seg{
-  flex:1 1 0;height:6px;padding:0;border:0;border-radius:var(--r-pill);
-  background:var(--line);transition:background var(--t-slow),transform var(--t);
-  -webkit-appearance:none;appearance:none;
+.wz-section{
+  padding-top:26px;margin-top:26px;
+  border-top:1px solid var(--line-soft);
+  animation:fadeUp .34s var(--ease) both;
 }
-.wzbar__seg--done{background:var(--magenta-soft);cursor:pointer}
-.wzbar__seg--on{background:var(--magenta)}
-.wzbar__seg:disabled{cursor:default}
-/* A completed segment grows on hover so it reads as something you can press. */
-.wzbar__seg--done:hover{background:var(--magenta);transform:scaleY(1.55)}
-.wzbar__seg:focus-visible{outline:none;box-shadow:var(--ring)}
-@media (prefers-reduced-motion:reduce){
-  .wzbar__seg{transition:background var(--t)}
-  .wzbar__seg--done:hover{transform:none}
+.wizard__head + .wz-section{padding-top:0;margin-top:0;border-top:0}
+.wz-section__head{margin-bottom:16px}
+.wz-section__title{
+  font-family:var(--f-display);font-size:clamp(18px,3vw,22px);
+  font-weight:600;color:var(--navy);line-height:1.2;
 }
-
-.wz-panel{animation:fadeUp .34s var(--ease) both}
-.wz-panel{animation:fadeUp .34s var(--ease) both}
-/* The panel takes focus programmatically on each step change so keyboard and
-   screen-reader users land on the new fields. That is a scripted move, not a
-   deliberate keyboard focus, so it should not paint the ring base.css gives
-   every [tabindex] element — the controls inside still show their own. */
-.wz-panel:focus,
-.wz-panel:focus-visible{outline:none;box-shadow:none}
+.wz-section__sub{font-size:14px;color:var(--navy-soft);margin-top:4px}
+@media (prefers-reduced-motion:reduce){.wz-section{animation:none}}
 
 .wz-actions{
   display:flex;gap:12px;margin-top:28px;

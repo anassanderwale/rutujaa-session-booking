@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { SITE, PRICE_LABEL } from '../../../config/site.js';
 import { CheckSmall, Info } from '../../ui/Icons.jsx';
-import { Button, CopyButton, SummaryRow } from '../../ui/index.jsx';
+import { Banner, Button, CopyButton, SummaryRow } from '../../ui/index.jsx';
 import { useBooking } from '../../../context/BookingContext.jsx';
 
 const INSTRUCTIONS = [
@@ -12,7 +12,7 @@ const INSTRUCTIONS = [
 ];
 
 export default function StepPayment() {
-  const { data, set } = useBooking();
+  const { data, set, errors } = useBooking();
   const { payment, session } = SITE;
   /* The QR is an operator-supplied file. If it has not been added yet the
      image errors, and we show a labelled placeholder instead of a broken box
@@ -72,7 +72,7 @@ export default function StepPayment() {
           <Info size={17} />
         </span>
         <span>
-          Keep the screenshot handy — you will upload it on the next step so the
+          Keep the screenshot handy — you will upload it just below so the
           payment can be matched to your booking.
         </span>
       </div>
@@ -86,6 +86,8 @@ export default function StepPayment() {
         {data.paidAck ? <CheckSmall size={15} /> : null}
         {data.paidAck ? `Payment marked as sent` : `I've paid ${PRICE_LABEL}`}
       </Button>
+
+      {errors.paidAck ? <Banner kind="error">{errors.paidAck}</Banner> : null}
     </div>
   );
 }

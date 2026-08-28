@@ -6,7 +6,7 @@ import { SummaryRow } from '../../ui/index.jsx';
 import { useBooking } from '../../../context/BookingContext.jsx';
 
 export default function StepConfirm() {
-  const { data, screenshot, goto } = useBooking();
+  const { data, screenshot } = useBooking();
   const { session } = SITE;
 
   return (
@@ -36,12 +36,6 @@ export default function StepConfirm() {
           />
           <SummaryRow label="Amount paid" value={PRICE_LABEL} total />
         </div>
-      </div>
-
-      <div className="row row-wrap" style={{ gap: 10, justifyContent: 'center' }}>
-        <button type="button" className="btn btn--ghost btn--sm" onClick={() => goto(2)}>
-          Edit details
-        </button>
       </div>
 
       <div className="alert alert--info">
