@@ -1,18 +1,18 @@
 import { SITE } from '../../config/site.js';
-import { Check, CheckSmall, Mail } from '../ui/Icons.jsx';
+import { Check, CheckSmall } from '../ui/Icons.jsx';
 import { CopyButton } from '../ui/index.jsx';
 import { useBooking } from '../../context/BookingContext.jsx';
 
 export default function StepSuccess() {
   const { result } = useBooking();
-  const email = result?.email;
+  
   const reference = result?.reference;
 
   const next = [
     'Your booking has been received.',
     `Your payment is being checked — this usually takes under ${SITE.verificationWindowHours} hours.`,
     `Once it clears, your session time and ${SITE.session.platform} link are sent to you.`,
-    'Keep an eye on your email and your Instagram DMs.',
+    'Keep an eye on your Instagram DMs.',
   ];
 
   return (
@@ -49,17 +49,7 @@ export default function StepSuccess() {
         </div>
       </div>
 
-      {email ? (
-        <div className="alert alert--success" style={{ marginTop: 18, textAlign: 'left' }}>
-          <span className="alert__icon">
-            <Mail size={17} />
-          </span>
-          <span>
-            A confirmation has been sent to <strong>{email}</strong>. If you do not
-            see it in a few minutes, please check your spam folder.
-          </span>
-        </div>
-      ) : null}
+      
 
       <p className="field__hint" style={{ marginTop: 22 }}>
         Questions? Message{' '}

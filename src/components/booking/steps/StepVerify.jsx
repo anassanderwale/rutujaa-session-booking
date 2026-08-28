@@ -128,19 +128,7 @@ export default function StepVerify() {
 
       {errors.screenshot ? <Banner kind="error">{errors.screenshot}</Banner> : null}
 
-      <TextInput
-        label="Confirm your email address"
-        hint="your booking confirmation goes here"
-        type="email"
-        inputMode="email"
-        placeholder="you@example.com"
-        autoComplete="email"
-        autoCapitalize="none"
-        spellCheck="false"
-        value={data.confirmEmail}
-        onChange={(e) => set({ confirmEmail: e.target.value })}
-        error={errors.confirmEmail}
-      />
+     
     </div>
   );
 }

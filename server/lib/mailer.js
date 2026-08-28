@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    Email.
 
@@ -15,6 +16,7 @@
    server/data/outbox/ — that is gone, since serverless has no writable disk.)
    Credentials are read from the environment only and never reach the browser.
    ========================================================================== */
+
 import nodemailer from 'nodemailer';
 
 const {
@@ -34,12 +36,17 @@ const configured = Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS);
 export const dryRun = !configured || MAIL_DRY_RUN === '1';
 
 let transport = null;
+
 if (!dryRun) {
   transport = nodemailer.createTransport({
     host: SMTP_HOST,
     port: Number(SMTP_PORT) || 587,
     secure: Number(SMTP_PORT) === 465,
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
+    auth: {
+      user: SMTP_USER,
+      pass: SMTP_PASS,
+    },
+
     /* Avoid leaving the booking confirmation in a permanent loading state
        when an SMTP host is unreachable or rejects a connection. */
     connectionTimeout: 10_000,
@@ -49,7 +56,10 @@ if (!dryRun) {
 }
 
 function logInsteadOfSending(message) {
-  const attachments = (message.attachments || []).map((a) => a.filename).join(', ');
+  const attachments = (message.attachments || [])
+    .map((a) => a.filename)
+    .join(', ');
+
   console.log('[mail:dry-run] -----------------------------------------');
   console.log(`[mail:dry-run] To:      ${message.to}`);
   console.log(`[mail:dry-run] From:    ${FROM}`);
@@ -64,8 +74,16 @@ async function send(message) {
     logInsteadOfSending(message);
     return { dryRun: true };
   }
-  const info = await transport.sendMail({ from: FROM, ...message });
-  return { dryRun: false, id: info.messageId };
+
+  const info = await transport.sendMail({
+    from: FROM,
+    ...message,
+  });
+
+  return {
+    dryRun: false,
+    id: info.messageId,
+  };
 }
 
 /* --------------------------------- content -------------------------------- */
@@ -86,7 +104,6 @@ function adminText(b, topicName) {
     '',
     '--- Who -----------------------------------------------------',
     `Name:        ${b.name}`,
-    `Email:       ${b.email}`,
     `Phone:       ${b.phone}`,
     `Instagram:   @${b.instagram}`,
     `City / Age:  ${b.city} / ${b.age}`,
@@ -97,7 +114,7 @@ function adminText(b, topicName) {
       : 'Screenshot:  none supplied',
     '',
     'Check the payment, then send the session time and Meet link to the',
-    'customer by email and Instagram DM.',
+    'customer by Instagram DM.',
   ].join('\n');
 }
 
@@ -114,7 +131,6 @@ function adminHtml(b, topicName) {
     ${row('Topic', topicName)}
     ${row('Amount', money(b.amount_inr))}
     ${row('Name', b.name)}
-    ${row('Email', b.email)}
     ${row('Phone', b.phone)}
     ${row('Instagram', '@' + b.instagram)}
     ${row('City / Age', `${b.city} / ${b.age}`)}
@@ -122,14 +138,18 @@ function adminHtml(b, topicName) {
   </table>
   <p style="margin:20px 0 0;padding:14px;border-radius:14px;background:#FDEBF1;color:#A3164A;font-size:13px">
     The payment screenshot is attached to this email. Check it, then send the
-    session time and Meet link to the customer.
+    session time and Meet link to the customer by Instagram DM.
   </p>
 </div></body></html>`;
 }
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
   })[c]);
 }
 
@@ -137,7 +157,9 @@ function escapeHtml(s) {
 
 export async function sendAdminNotification(booking, meta) {
   const { topicName, screenshotBuffer } = meta;
+
   const attachments = [];
+
   if (screenshotBuffer) {
     attachments.push({
       filename: booking.screenshot_name || 'payment-screenshot',
@@ -145,12 +167,13 @@ export async function sendAdminNotification(booking, meta) {
       contentType: booking.screenshot_mime || undefined,
     });
   }
+
   return send({
     to: ADMIN_TO,
     subject: `New booking ${booking.reference} — ${booking.name} (${topicName})`,
-    replyTo: booking.email,
     text: adminText(booking, topicName),
     html: adminHtml(booking, topicName),
     attachments,
   });
 }
+

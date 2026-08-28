@@ -30,8 +30,7 @@ const DRAFT_FIELDS = [
   'topic',
   'name',
   'instagram',
-  'email',
-  'confirmEmail',
+  
   'city',
   'age',
   'phone',
@@ -42,8 +41,7 @@ const initialData = {
   topic: '',
   name: '',
   instagram: '',
-  email: '',
-  confirmEmail: '',
+
   city: '',
   age: '',
   phone: '',
@@ -59,7 +57,7 @@ const initialState = {
   errors: {},
   formError: null,
   status: 'idle', // idle | submitting | success | error
-  result: null, // { reference, email }
+  result: null, // { reference }
   restored: false,
 };
 

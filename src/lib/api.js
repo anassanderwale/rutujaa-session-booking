@@ -21,7 +21,7 @@ export async function createBooking({ data, screenshot }) {
   fd.append('topic', data.topic);
   fd.append('name', data.name);
   fd.append('instagram', data.instagram);
-  fd.append('email', data.email);
+
   fd.append('city', data.city);
   fd.append('age', String(data.age));
   fd.append('phone', data.phone);

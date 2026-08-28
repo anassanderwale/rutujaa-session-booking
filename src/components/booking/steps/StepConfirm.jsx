@@ -1,6 +1,6 @@
+
 import { SITE, PRICE_LABEL } from '../../../config/site.js';
 import { topicLabel } from '../../../config/topics.js';
-import { normaliseInstagram } from '../../../lib/schemas.js';
 import { Lock } from '../../ui/Icons.jsx';
 import { SummaryRow } from '../../ui/index.jsx';
 import { useBooking } from '../../../context/BookingContext.jsx';
@@ -15,25 +15,39 @@ export default function StepConfirm() {
         <div className="summary">
           <SummaryRow label="Topic" value={topicLabel(data.topic) || '—'} />
           <SummaryRow label="Name" value={data.name || '—'} />
-          <SummaryRow label="Email" value={data.email || '—'} />
+
           <SummaryRow label="Phone" value={data.phone || '—'} />
+
           <SummaryRow
             label="Instagram"
-            value={data.instagram ? `@${normaliseInstagram(data.instagram)}` : '—'}
+            value={
+              data.instagram
+                ? `@${String(data.instagram).replace(/^@+/, '')}`
+                : '—'
+            }
           />
-          <SummaryRow label="City / Age" value={`${data.city || '—'} · ${data.age || '—'}`} />
+
+          <SummaryRow
+            label="City / Age"
+            value={`${data.city || '—'} · ${data.age || '—'}`}
+          />
         </div>
       </div>
 
       <div className="card card--inset">
         <div className="summary">
           <SummaryRow label="Session" value={session.title} />
-          <SummaryRow label="Duration" value={`${session.durationMin} minutes`} />
+          <SummaryRow
+            label="Duration"
+            value={`${session.durationMin} minutes`}
+          />
           <SummaryRow label="Platform" value={session.platform} />
+
           <SummaryRow
             label="Payment screenshot"
             value={screenshot ? screenshot.file.name : '—'}
           />
+
           <SummaryRow label="Amount paid" value={PRICE_LABEL} total />
         </div>
       </div>
@@ -42,11 +56,13 @@ export default function StepConfirm() {
         <span className="alert__icon">
           <Lock size={17} />
         </span>
+
         <span>
-          Everything you share stays private. Your screenshot is used only to check
-          your payment.
+          Everything you share stays private. Your screenshot is used only to
+          check your payment.
         </span>
       </div>
     </div>
   );
 }
+

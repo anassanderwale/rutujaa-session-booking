@@ -28,16 +28,7 @@ export default function StepDetails() {
         {...bind('instagram')}
       />
 
-      <TextInput
-        label="Email address"
-        type="email"
-        inputMode="email"
-        placeholder="you@example.com"
-        autoComplete="email"
-        autoCapitalize="none"
-        spellCheck="false"
-        {...bind('email')}
-      />
+     
 
       <div className="field-row">
         <TextInput

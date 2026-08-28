@@ -1,20 +1,28 @@
+
 /* ==========================================================================
    Validation — the single source of truth.
 
    This module is imported by BOTH the browser (per-step validation as the
    visitor moves through the wizard) and the Express API (which re-validates
-   everything before touching the database). Because it is one file, the two
-   can never drift apart, and a hand-rolled POST cannot bypass the rules.
+   everything before touching the database).
 
-   The rules themselves are carried over unchanged from the original
-   assets/js/app.js validate(): age 13-99, a real-looking email, a 10-digit
-   phone, a topic, and a screenshot under 10 MB.
+   The rules validate the booking details, including:
+   - Age: 13-99
+   - Instagram username
+   - 10-15 digit phone number
+   - City
+   - Name
+   - Topic
+
+   Visitor email is NOT collected or validated.
    ========================================================================== */
+
 import { z } from 'zod';
 import { TOPIC_IDS } from '../config/topics.js';
 
 /* Accepts "@name", "name", or a full profile URL, and stores the bare handle.
    Instagram handles are 1-30 chars of letters, digits, dot and underscore. */
+
 export function normaliseInstagram(raw) {
   return String(raw || '')
     .trim()
@@ -34,15 +42,6 @@ const name = z
   .min(2, 'Please enter your full name.')
   .max(80, 'That name is too long.');
 
-const email = z
-  .string()
-  .trim()
-  .min(1, 'Please enter your email address.')
-  .max(160, 'That email is too long.')
-  /* Deliberately the same shape the original page used — permissive enough
-     not to reject unusual but valid addresses, strict enough to catch typos. */
-  .regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, 'That email address does not look right.');
-
 const instagram = z
   .string()
   .transform(normaliseInstagram)
@@ -51,7 +50,10 @@ const instagram = z
       .string()
       .min(1, 'Please enter your Instagram username.')
       .max(30, 'That username is too long.')
-      .regex(/^[A-Za-z0-9._]+$/, 'Use only letters, numbers, dots and underscores.')
+      .regex(
+        /^[A-Za-z0-9._]+$/,
+        'Use only letters, numbers, dots and underscores.'
+      )
   );
 
 const city = z
@@ -79,44 +81,51 @@ const phone = z
 /* ------------------------------- per step -------------------------------- */
 
 export const topicSchema = z.object({
-  topic: z.enum(TOPIC_IDS, { errorMap: () => ({ message: 'Please choose a topic.' }) }),
+  topic: z.enum(TOPIC_IDS, {
+    errorMap: () => ({
+      message: 'Please choose a topic.',
+    }),
+  }),
 });
 
 export const detailsSchema = z.object({
   name,
   instagram,
-  email,
   city,
   age,
   phone,
 });
-
-/* Step 5 asks the visitor to confirm the address the details step captured,
-   so a typo cannot silently swallow the confirmation email. */
-export const verifySchema = z
-  .object({ email, confirmEmail: email })
-  .refine((v) => v.email.toLowerCase() === v.confirmEmail.toLowerCase(), {
-    path: ['confirmEmail'],
-    message: 'The two email addresses do not match.',
-  });
 
 /* ------------------------------ whole booking ----------------------------- */
 
 export const bookingSchema = topicSchema.merge(detailsSchema);
 
 /* Field-level errors keyed by field name, for rendering under inputs. */
+
 export function fieldErrors(result) {
   if (result.success) return {};
+
   const out = {};
+
   for (const issue of result.error.issues) {
     const key = issue.path[0];
-    if (key != null && !out[key]) out[key] = issue.message;
+
+    if (key != null && !out[key]) {
+      out[key] = issue.message;
+    }
   }
+
   return out;
 }
 
 /* First error message overall, for the summary alert. */
+
 export function firstError(result) {
   if (result.success) return null;
-  return result.error.issues[0]?.message ?? 'Please check the highlighted fields.';
+
+  return (
+    result.error.issues[0]?.message ??
+    'Please check the highlighted fields.'
+  );
 }
+
