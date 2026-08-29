@@ -1,4 +1,3 @@
-
 /* ==========================================================================
    Email.
 
@@ -12,8 +11,8 @@
 
    With no SMTP credentials configured the transport falls back to a dry run:
    each message is logged rather than sent, so the flow can be exercised end
-   to end without a mail account. (It used to write .txt files under
-   server/data/outbox/ — that is gone, since serverless has no writable disk.)
+   to end without a mail account.
+
    Credentials are read from the environment only and never reach the browser.
    ========================================================================== */
 
@@ -47,8 +46,6 @@ if (!dryRun) {
       pass: SMTP_PASS,
     },
 
-    /* Avoid leaving the booking confirmation in a permanent loading state
-       when an SMTP host is unreachable or rejects a connection. */
     connectionTimeout: 10_000,
     greetingTimeout: 10_000,
     socketTimeout: 20_000,
@@ -90,7 +87,7 @@ async function send(message) {
 
 const money = (n) => `Rs. ${n}`;
 
-function adminText(b, topicName) {
+function adminText(b) {
   return [
     'A new booking has come in.',
     '',
@@ -99,7 +96,6 @@ function adminText(b, topicName) {
     `Status:      awaiting payment verification`,
     '',
     '--- Session -------------------------------------------------',
-   // `Topic:       ${topicName}`,
     `Amount:      ${money(b.amount_inr)}`,
     '',
     '--- Who -----------------------------------------------------',
@@ -118,7 +114,7 @@ function adminText(b, topicName) {
   ].join('\n');
 }
 
-function adminHtml(b, topicName) {
+function adminHtml(b) {
   const row = (k, v) =>
     `<tr><td style="padding:6px 14px 6px 0;color:#68738C;font-size:13px">${k}</td>` +
     `<td style="padding:6px 0;color:#16233F;font-size:14px;font-weight:600">${escapeHtml(v)}</td></tr>`;
@@ -128,7 +124,6 @@ function adminHtml(b, topicName) {
   <p style="margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#C81E5A">New booking</p>
   <h1 style="margin:0 0 18px;font-size:22px;color:#16233F">${escapeHtml(b.reference)}</h1>
   <table style="border-collapse:collapse;width:100%">
-    
     ${row('Amount', money(b.amount_inr))}
     ${row('Name', b.name)}
     ${row('Phone', b.phone)}
@@ -156,7 +151,7 @@ function escapeHtml(s) {
 /* --------------------------------- senders -------------------------------- */
 
 export async function sendAdminNotification(booking, meta) {
-  const { topicName, screenshotBuffer } = meta;
+  const { screenshotBuffer } = meta;
 
   const attachments = [];
 
@@ -170,10 +165,9 @@ export async function sendAdminNotification(booking, meta) {
 
   return send({
     to: ADMIN_TO,
-    subject: `New booking ${booking.reference} — ${booking.name} (${topicName})`,
-    text: adminText(booking, topicName),
-    html: adminHtml(booking, topicName),
+    subject: `New booking ${booking.reference} — ${booking.name}`,
+    text: adminText(booking),
+    html: adminHtml(booking),
     attachments,
   });
 }
-
