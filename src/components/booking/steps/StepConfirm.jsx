@@ -1,6 +1,6 @@
 
 import { SITE, PRICE_LABEL } from '../../../config/site.js';
-import { topicLabel } from '../../../config/topics.js';
+//import { topicLabel } from '../../../config/topics.js';
 import { Lock } from '../../ui/Icons.jsx';
 import { SummaryRow } from '../../ui/index.jsx';
 import { useBooking } from '../../../context/BookingContext.jsx';
@@ -13,7 +13,7 @@ export default function StepConfirm() {
     <div className="stack stack-20">
       <div className="card card--inset">
         <div className="summary">
-          <SummaryRow label="Topic" value={topicLabel(data.topic) || '—'} />
+          {/* <SummaryRow label="Topic" value={topicLabel(data.topic) || '—'} /> */}
           <SummaryRow label="Name" value={data.name || '—'} />
 
           <SummaryRow label="Phone" value={data.phone || '—'} />

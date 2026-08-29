@@ -99,7 +99,7 @@ function adminText(b, topicName) {
     `Status:      awaiting payment verification`,
     '',
     '--- Session -------------------------------------------------',
-    `Topic:       ${topicName}`,
+   // `Topic:       ${topicName}`,
     `Amount:      ${money(b.amount_inr)}`,
     '',
     '--- Who -----------------------------------------------------',
@@ -128,7 +128,7 @@ function adminHtml(b, topicName) {
   <p style="margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#C81E5A">New booking</p>
   <h1 style="margin:0 0 18px;font-size:22px;color:#16233F">${escapeHtml(b.reference)}</h1>
   <table style="border-collapse:collapse;width:100%">
-    ${row('Topic', topicName)}
+    
     ${row('Amount', money(b.amount_inr))}
     ${row('Name', b.name)}
     ${row('Phone', b.phone)}

@@ -1,5 +1,5 @@
 import { SITE, PRICE_LABEL } from '../../../config/site.js';
-import { topicLabel } from '../../../config/topics.js';
+//import { topicLabel } from '../../../config/topics.js';
 import { Chat, CheckSmall, Clock, Lock, Video } from '../../ui/Icons.jsx';
 import { useBooking } from '../../../context/BookingContext.jsx';
 
@@ -31,11 +31,11 @@ export default function StepSession() {
             <span className="tag tag--peach">
               <Video size={13} /> {session.platform}
             </span>
-            {data.topic ? (
+            {/* {data.topic ? (
               <span className="tag tag--peach">
                 <Chat size={13} /> {topicLabel(data.topic)}
               </span>
-            ) : null}
+            ) : null} */}
           </div>
         </div>
         <div className="session-card__price">

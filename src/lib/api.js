@@ -18,7 +18,7 @@ class ApiError extends Error {
 export async function createBooking({ data, screenshot }) {
   const fd = new FormData();
 
-  fd.append('topic', data.topic);
+ //fd.append('topic', data.topic);
   fd.append('name', data.name);
   fd.append('instagram', data.instagram);
 

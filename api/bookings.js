@@ -4,7 +4,7 @@
 import multer from 'multer';
 
 import { bookingSchema, fieldErrors, firstError } from '../src/lib/schemas.js';
-import { topicLabel } from '../src/config/topics.js';
+
 import { SITE } from '../src/config/site.js';
 import { generateReference } from '../server/lib/reference.js';
 import { persistScreenshot, uploader, UploadError } from '../server/lib/upload.js';
@@ -83,7 +83,7 @@ export default async function handler(req, res) {
   }
 
   const parsed = bookingSchema.safeParse({
-    topic: req.body.topic,
+   //topic: req.body.topic,
     name: req.body.name,
     instagram: req.body.instagram,
     email: req.body.email,

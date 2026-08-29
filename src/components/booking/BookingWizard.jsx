@@ -1,4 +1,3 @@
-
 /* ==========================================================================
    The booking form — a single page. Every section is on screen at once,
    validated together on submit.
@@ -11,13 +10,11 @@ import {
   detailsSchema,
   fieldErrors,
   firstError,
-  topicSchema,
 } from '../../lib/schemas.js';
 import { SITE } from '../../config/site.js';
 import { createBooking } from '../../lib/api.js';
 import { Banner, Button } from '../ui/index.jsx';
 
-import StepTopic from './steps/StepTopic.jsx';
 import StepDetails from './steps/StepDetails.jsx';
 import StepSession from './steps/StepSession.jsx';
 import StepPayment from './steps/StepPayment.jsx';
@@ -26,12 +23,6 @@ import StepConfirm from './steps/StepConfirm.jsx';
 import StepSuccess from './StepSuccess.jsx';
 
 const SECTIONS = [
-  {
-    key: 'topic',
-    title: 'What is on your mind?',
-    sub: 'Pick the one closest to it.',
-    Panel: StepTopic,
-  },
   {
     key: 'details',
     title: 'Your details',
@@ -82,7 +73,6 @@ function validateAll({ data, screenshot }) {
     firstMessage = firstMessage || firstError(result);
   };
 
-  collect(topicSchema.safeParse({ topic: data.topic }));
   collect(detailsSchema.safeParse(data));
 
   if (!data.paidAck) {
@@ -115,8 +105,11 @@ export default function BookingWizard() {
      thing they need to fix rather than the top of a long form. */
   function focusFirstInvalid() {
     requestAnimationFrame(() => {
-      const bad = formRef.current?.querySelector('[aria-invalid="true"]');
-      const target = bad || formRef.current?.querySelector('.alert--error');
+      const bad = formRef.current?.querySelector(
+        '[aria-invalid="true"]'
+      );
+      const target =
+        bad || formRef.current?.querySelector('.alert--error');
 
       if (!target) return;
 
@@ -143,7 +136,10 @@ export default function BookingWizard() {
     const whole = bookingSchema.safeParse(data);
 
     if (!whole.success) {
-      booking.setErrors(fieldErrors(whole), firstError(whole));
+      booking.setErrors(
+        fieldErrors(whole),
+        firstError(whole)
+      );
       focusFirstInvalid();
       return;
     }
@@ -165,11 +161,19 @@ export default function BookingWizard() {
     } catch (err) {
       booking.dispatch({
         type: 'SUBMIT_FAIL',
-        message: err.message || 'Something went wrong. Please try again.',
+        message:
+          err.message ||
+          'Something went wrong. Please try again.',
       });
 
-      if (err.fieldErrors && Object.keys(err.fieldErrors).length) {
-        booking.setErrors(err.fieldErrors, err.message);
+      if (
+        err.fieldErrors &&
+        Object.keys(err.fieldErrors).length
+      ) {
+        booking.setErrors(
+          err.fieldErrors,
+          err.message
+        );
       }
     }
   }
@@ -195,8 +199,13 @@ export default function BookingWizard() {
       {SECTIONS.map(({ key, title, sub, Panel }) => (
         <div className="wz-section" key={key}>
           <div className="wz-section__head">
-            <h3 className="wz-section__title">{title}</h3>
-            <p className="wz-section__sub">{sub}</p>
+            <h3 className="wz-section__title">
+              {title}
+            </h3>
+
+            <p className="wz-section__sub">
+              {sub}
+            </p>
           </div>
 
           <Panel />
@@ -205,7 +214,9 @@ export default function BookingWizard() {
 
       {formError ? (
         <div style={{ marginTop: 18 }}>
-          <Banner kind="error">{formError}</Banner>
+          <Banner kind="error">
+            {formError}
+          </Banner>
         </div>
       ) : null}
 
@@ -224,12 +235,15 @@ export default function BookingWizard() {
 
       <p
         className="field__hint"
-        style={{ marginTop: 16, textAlign: 'center' }}
+        style={{
+          marginTop: 16,
+          textAlign: 'center',
+        }}
       >
-        {SITE.session.durationMin} minutes · ₹{SITE.session.priceInr} ·{' '}
+        {SITE.session.durationMin} minutes · ₹
+        {SITE.session.priceInr} ·{' '}
         {SITE.session.platform}
       </p>
     </section>
   );
 }
-

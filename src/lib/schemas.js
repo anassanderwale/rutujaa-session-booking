@@ -1,4 +1,3 @@
-
 /* ==========================================================================
    Validation — the single source of truth.
 
@@ -12,17 +11,15 @@
    - 10-15 digit phone number
    - City
    - Name
-   - Topic
 
    Visitor email is NOT collected or validated.
    ========================================================================== */
 
 import { z } from 'zod';
-import { TOPIC_IDS } from '../config/topics.js';
 
 /* Accepts "@name", "name", or a full profile URL, and stores the bare handle.
-   Instagram handles are 1-30 chars of letters, digits, dot and underscore. */
 
+   Instagram handles are 1-30 chars of letters, digits, dot and underscore. */
 export function normaliseInstagram(raw) {
   return String(raw || '')
     .trim()
@@ -80,14 +77,6 @@ const phone = z
 
 /* ------------------------------- per step -------------------------------- */
 
-export const topicSchema = z.object({
-  topic: z.enum(TOPIC_IDS, {
-    errorMap: () => ({
-      message: 'Please choose a topic.',
-    }),
-  }),
-});
-
 export const detailsSchema = z.object({
   name,
   instagram,
@@ -98,7 +87,7 @@ export const detailsSchema = z.object({
 
 /* ------------------------------ whole booking ----------------------------- */
 
-export const bookingSchema = topicSchema.merge(detailsSchema);
+export const bookingSchema = detailsSchema;
 
 /* Field-level errors keyed by field name, for rendering under inputs. */
 
@@ -128,4 +117,3 @@ export function firstError(result) {
     'Please check the highlighted fields.'
   );
 }
-

@@ -13,7 +13,7 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef } from 'react';
 
 export const STEPS = [
-  { n: 1, key: 'topic', title: 'What is on your mind?', sub: 'Pick the one closest to it.' },
+  {/* n: 1, key: 'topic', title: 'What is on your mind?', sub: 'Pick the one closest to it.' */},
   { n: 2, key: 'details', title: 'Your details', sub: 'So we know who we are talking to.' },
   { n: 3, key: 'session', title: 'Your session', sub: 'Here is exactly what you are booking.' },
   { n: 4, key: 'payment', title: 'Payment', sub: 'Pay by UPI, then come back to this page.' },
@@ -27,7 +27,7 @@ const DRAFT_KEY = 'pss.booking.draft.v1';
 
 /* The only fields that are ever written to sessionStorage. */
 const DRAFT_FIELDS = [
-  'topic',
+  // 'topic',
   'name',
   'instagram',
   
@@ -38,7 +38,7 @@ const DRAFT_FIELDS = [
 ];
 
 const initialData = {
-  topic: '',
+  //topic: '',
   name: '',
   instagram: '',
 
