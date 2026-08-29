@@ -8,7 +8,6 @@
    The rules validate the booking details, including:
    - Age: 13-99
    - Instagram username
-   - 10-15 digit phone number
    - City
    - Name
 
@@ -27,10 +26,6 @@ export function normaliseInstagram(raw) {
     .replace(/\/+$/, '')
     .replace(/^@+/, '')
     .split(/[/?#]/)[0];
-}
-
-export function normalisePhone(raw) {
-  return String(raw || '').replace(/[^0-9]/g, '');
 }
 
 const name = z
@@ -65,16 +60,6 @@ const age = z.coerce
   .min(13, 'You need to be at least 13 to book a session.')
   .max(99, 'Please enter a valid age.');
 
-const phone = z
-  .string()
-  .transform(normalisePhone)
-  .pipe(
-    z
-      .string()
-      .min(10, 'Please enter a 10-digit phone number.')
-      .max(15, 'That phone number is too long.')
-  );
-
 /* ------------------------------- per step -------------------------------- */
 
 export const detailsSchema = z.object({
@@ -82,7 +67,6 @@ export const detailsSchema = z.object({
   instagram,
   city,
   age,
-  phone,
 });
 
 /* ------------------------------ whole booking ----------------------------- */

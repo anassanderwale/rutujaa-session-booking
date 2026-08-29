@@ -48,15 +48,6 @@ export default function StepDetails() {
           {...bind('age')}
         />
       </div>
-
-      <TextInput
-        label="Phone / WhatsApp"
-        type="tel"
-        inputMode="tel"
-        placeholder="10-digit number"
-        autoComplete="tel"
-        {...bind('phone')}
-      />
     </div>
   );
 }

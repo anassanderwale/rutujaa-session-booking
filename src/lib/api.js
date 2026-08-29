@@ -24,7 +24,6 @@ export async function createBooking({ data, screenshot }) {
 
   fd.append('city', data.city);
   fd.append('age', String(data.age));
-  fd.append('phone', data.phone);
 
   if (screenshot?.file) {
     fd.append('screenshot', screenshot.file, screenshot.file.name);

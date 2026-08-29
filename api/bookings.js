@@ -152,7 +152,6 @@ export default async function handler(req, res) {
     instagram: req.body.instagram,
     city: req.body.city,
     age: req.body.age,
-    phone: req.body.phone,
   });
 
   if (!parsed.success) {
@@ -198,7 +197,6 @@ export default async function handler(req, res) {
     instagram: data.instagram,
     city: data.city,
     age: data.age,
-    phone: data.phone,
     amount_inr: SITE.session.priceInr,
     created_at: new Date().toISOString(),
     screenshot_name: screenshot.label,

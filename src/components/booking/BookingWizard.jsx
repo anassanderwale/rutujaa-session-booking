@@ -19,7 +19,6 @@ import StepDetails from './steps/StepDetails.jsx';
 import StepSession from './steps/StepSession.jsx';
 import StepPayment from './steps/StepPayment.jsx';
 import StepVerify from './steps/StepVerify.jsx';
-import StepConfirm from './steps/StepConfirm.jsx';
 import StepSuccess from './StepSuccess.jsx';
 
 const SECTIONS = [
@@ -46,12 +45,6 @@ const SECTIONS = [
     title: 'Verify payment',
     sub: 'Upload the screenshot of your payment.',
     Panel: StepVerify,
-  },
-  {
-    key: 'confirm',
-    title: 'Confirm your booking',
-    sub: 'One last look before you send it.',
-    Panel: StepConfirm,
   },
 ];
 

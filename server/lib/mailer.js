@@ -100,7 +100,6 @@ function adminText(b) {
     '',
     '--- Who -----------------------------------------------------',
     `Name:        ${b.name}`,
-    `Phone:       ${b.phone}`,
     `Instagram:   @${b.instagram}`,
     `City / Age:  ${b.city} / ${b.age}`,
     '',
@@ -126,7 +125,6 @@ function adminHtml(b) {
   <table style="border-collapse:collapse;width:100%">
     ${row('Amount', money(b.amount_inr))}
     ${row('Name', b.name)}
-    ${row('Phone', b.phone)}
     ${row('Instagram', '@' + b.instagram)}
     ${row('City / Age', `${b.city} / ${b.age}`)}
     ${row('Screenshot', b.screenshot_name || 'none supplied')}
